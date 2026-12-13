@@ -145,15 +145,21 @@ function mergeSheetCsv(baseMenu, csvText) {
         zh: record.caution_zh !== undefined && record.caution_zh !== '' ? record.caution_zh : existing.caution.zh,
       },
       tags: splitPipeList(record.tags) || existing.tags || [],
-      recommendationProfile: {
-        eligible: parseBool(record.ai_eligible, existing.recommendationProfile ? existing.recommendationProfile.eligible : false),
-        symptoms: splitPipeList(record.ai_symptoms) || (existing.recommendationProfile ? existing.recommendationProfile.symptoms : []),
-        traditionalUse: record.traditional_use_id || (existing.recommendationProfile ? existing.recommendationProfile.traditionalUse : ''),
-        note: record.ai_note_id || (existing.recommendationProfile ? existing.recommendationProfile.note : ''),
-      },
-      dataStatus: record.data_status || existing.dataStatus || 'perlu_konfirmasi',
-      form: record.form || existing.form || 'Minuman',
-      priceStatus: record.price_status || existing.priceStatus || 'estimasi_proyek_perlu_konfirmasi',
+recommendationProfile: {
+  eligible: parseBool(
+    record.recommendation_eligible || record.ai_eligible,
+    existing.recommendationProfile ? existing.recommendationProfile.eligible : false
+  ),
+  symptoms: splitPipeList(record.symptom_tags || record.ai_symptoms) ||
+    (existing.recommendationProfile ? existing.recommendationProfile.symptoms : []),
+  traditionalUse: record.traditional_use || record.traditional_use_id ||
+    (existing.recommendationProfile ? existing.recommendationProfile.traditionalUse : ''),
+  note: record.evidence_note || record.ai_note_id ||
+    (existing.recommendationProfile ? existing.recommendationProfile.note : ''),
+},
+dataStatus: record.data_status || existing.dataStatus || 'perlu_konfirmasi',
+form: record.form || existing.form || 'Minuman',
+priceStatus: record.price_status || existing.priceStatus || 'estimasi_proyek_perlu_konfirmasi',
     });
   }
 
