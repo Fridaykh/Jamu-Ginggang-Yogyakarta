@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cerita Jamu Ginggang — Sejak 1950</title>
+  <meta name="description" content="Kenali sejarah dan perjalanan Jamu Ginggang di Pakualaman, Yogyakarta.">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { primary:'#C4161C', 'on-primary':'#FFFFFF', 'hero-yellow':'#FFD21F', surface:'#FFF8E1', 'on-surface':'#2B1A12', 'surface-container':'#F8F1DA', 'on-surface-variant':'#4A4737', 'espresso-dark':'#2B1A12', 'on-espresso-dark':'#FFD21F', outline:'#7C7765', 'outline-variant':'#CCC6B1' },
+      borderRadius: { DEFAULT:'12px', md:'16px', lg:'20px', xl:'28px', full:'9999px' },
+      spacing: { 'page-margin':'20px', 'gutter-md':'16px', 'gutter-lg':'24px', section:'48px' },
+      fontFamily: { headline:['Georgia','serif'], body:['system-ui','sans-serif'], label:['system-ui','sans-serif'] }
+    } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
+    button,a { -webkit-tap-highlight-color:transparent; }
+    button:focus-visible,a:focus-visible { outline:3px solid #C4161C; outline-offset:3px; }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+  <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur border-b border-outline-variant">
+    <div class="max-w-5xl mx-auto px-page-margin py-3 flex items-center justify-between gap-3">
+      <a href="index.html#top" class="flex items-center gap-3 rounded-lg hover:opacity-80" aria-label="Kembali ke Beranda Jamu Ginggang">
+        <img src="images/logo.png" alt="Logo Jamu Ginggang" class="w-11 h-11 rounded-full object-cover border border-outline-variant bg-hero-yellow">
+        <span class="font-bold text-lg">Jamu Ginggang</span>
+      </a>
+      <div class="flex items-center gap-1 rounded-full bg-surface-container p-1 border border-outline-variant" aria-label="Pilih bahasa">
+        <button id="lang-id" type="button" class="min-h-11 px-4 rounded-full bg-espresso-dark text-on-espresso-dark font-semibold" onclick="setStoryLang('id')">ID</button>
+        <button id="lang-en" type="button" class="min-h-11 px-4 rounded-full px-4 font-semibold" onclick="setStoryLang('en')">EN</button>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-5xl mx-auto px-page-margin py-8 md:py-12">
+    <button type="button" onclick="goBack()" class="inline-flex items-center gap-2 min-h-11 px-4 rounded-full border border-outline-variant bg-white/70 font-semibold hover:bg-surface-container mb-6">
+      <span aria-hidden="true">←</span><span id="back-label">Kembali</span>
+    </button>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 items-start">
+      <img src="images/warung_1950.jpeg" alt="Foto Jamu Ginggang" class="w-full h-auto max-h-[620px] object-contain object-center rounded-xl border border-outline-variant bg-white">
+      <article>
+        <p id="story-kicker" class="text-primary font-bold tracking-wider text-sm mb-3">WARISAN KELUARGA</p>
+        <h1 id="story-title" class="font-headline text-3xl md:text-4xl font-bold leading-tight mb-6">Cerita Jamu Ginggang — Sejak 1950</h1>
+        <div id="story-content" class="space-y-5 text-lg leading-relaxed text-on-surface"></div>
+        <div class="mt-8 p-5 rounded-xl bg-surface-container border border-outline-variant">
+          <h2 id="location-title" class="font-bold text-xl mb-2">Kunjungi Jamu Ginggang</h2>
+          <p id="location-copy" class="leading-relaxed">Jalan Masjid, Pakualaman, Yogyakarta. Jamu Ginggang hanya memiliki satu lokasi.</p>
+          <a href="index.html#top" id="home-link" class="inline-flex items-center justify-center min-h-12 px-6 mt-4 rounded-full bg-espresso-dark text-on-espresso-dark font-bold hover:opacity-90">Kembali ke Beranda</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script>
+    const stories = {"id": ["Jamu Ginggang memiliki perjalanan panjang yang berakar dari tradisi meracik jamu di lingkungan Kadipaten Pakualaman, Yogyakarta. Sejumlah sumber sejarah dan pemberitaan menyebut Mbah Joyo sebagai peracik atau tabib yang meramu jamu bagi keluarga Pakualaman. Racikan tersebut kemudian berkembang dan dikenal oleh masyarakat di luar lingkungan istana.", "Perjalanan usaha Jamu Ginggang sering ditelusuri sejak sekitar 1925, ketika racikan Mbah Joyo mulai dikenal. Pada 1950, Jamu Ginggang mulai hadir untuk masyarakat umum dan menetap di kawasan Jalan Masjid, Pakualaman, Yogyakarta. Karena itu, tahun 1950 dikenal sebagai tonggak berdirinya warung Jamu Ginggang yang masih dikenang hingga sekarang.", "Resep dan keterampilan meracik jamu diwariskan lintas generasi. Pemberitaan mengenai Jamu Ginggang menyebut usaha ini telah diteruskan hingga generasi kelima. Dalam perjalanannya, Jamu Ginggang tetap lekat dengan tradisi jamu Jawa dan kawasan Pakualaman. Sejumlah proses pengolahan tradisional, seperti menumbuk dan menghaluskan bahan rempah, juga menjadi bagian dari identitas warung ini.", "Hingga kini, Jamu Ginggang dikenal sebagai warung jamu tradisional yang berada di Jalan Masjid, Pakualaman, Kota Yogyakarta. Lokasi ini merupakan satu-satunya tempat Jamu Ginggang yang ditampilkan dalam layanan digital ini. Melalui website ini, pengunjung dapat mengenal cerita Jamu Ginggang, melihat pilihan menu, mempelajari informasi bahan yang tersedia, serta bertanya kepada Mbok Jamu sebelum memilih minuman."], "en": ["Jamu Ginggang has a long history rooted in the tradition of preparing herbal drinks in the Pakualaman principality of Yogyakarta. Historical accounts and news reports identify Mbah Joyo as a traditional healer who prepared herbal recipes for the Pakualaman family. These preparations later became known beyond the palace community.", "The story of Jamu Ginggang is often traced to around 1925, when Mbah Joyo’s herbal preparations began to gain recognition. In 1950, Jamu Ginggang became available to the wider public and settled near Jalan Masjid in Pakualaman, Yogyakarta. The year 1950 is therefore widely remembered as the establishment of the public herbal shop.", "Recipes and preparation skills have been passed down through generations. Reports describe the business as having reached its fifth generation. Jamu Ginggang remains closely associated with Javanese herbal traditions and the Pakualaman area, including traditional methods of pounding and grinding herbs.", "Today, Jamu Ginggang is known as a traditional herbal shop on Jalan Masjid, Pakualaman, Yogyakarta. This digital service presents its single Yogyakarta location, menu selections, available ingredient information, and a way to ask Mbok Jamu for guidance."]};
+    const labels = {
+      id:{back:'Kembali',kicker:'WARISAN KELUARGA',title:'Cerita Jamu Ginggang — Sejak 1950',location:'Kunjungi Jamu Ginggang',locationCopy:'Jalan Masjid, Pakualaman, Yogyakarta. Jamu Ginggang hanya memiliki satu lokasi.',home:'Kembali ke Beranda'},
+      en:{back:'Back',kicker:'FAMILY HERITAGE',title:'The Story of Jamu Ginggang — Since 1950',location:'Visit Jamu Ginggang',locationCopy:'Jalan Masjid, Pakualaman, Yogyakarta. Jamu Ginggang has only one location.',home:'Back to Homepage'}
+    };
+    function setStoryLang(lang) {
+      const selected = lang === 'en' ? 'en' : 'id';
+      document.documentElement.lang = selected;
+      document.getElementById('lang-id').className = selected === 'id' ? 'min-h-11 px-4 rounded-full bg-espresso-dark text-on-espresso-dark font-semibold' : 'min-h-11 px-4 rounded-full font-semibold';
+      document.getElementById('lang-en').className = selected === 'en' ? 'min-h-11 px-4 rounded-full bg-espresso-dark text-on-espresso-dark font-semibold' : 'min-h-11 px-4 rounded-full font-semibold';
+      const t = labels[selected];
+      document.getElementById('back-label').textContent=t.back;
+      document.getElementById('story-kicker').textContent=t.kicker;
+      document.getElementById('story-title').textContent=t.title;
+      document.getElementById('location-title').textContent=t.location;
+      document.getElementById('location-copy').textContent=t.locationCopy;
+      document.getElementById('home-link').textContent=t.home;
+      const content=document.getElementById('story-content');
+      content.replaceChildren(...stories[selected].map(paragraph=>{const p=document.createElement('p');p.textContent=paragraph;return p;}));
+      try { localStorage.setItem('jg_lang',selected); } catch(e) {}
+    }
+    function goBack() {
+      if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) history.back();
+      else location.href='index.html#cerita-kami';
+    }
+    let initial='id';
+    try { initial=localStorage.getItem('jg_lang') || 'id'; } catch(e) {}
+    setStoryLang(initial);
+  </script>
+</body>
+</html>

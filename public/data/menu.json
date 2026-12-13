@@ -1,0 +1,1220 @@
+{
+  "brand": {
+    "name": "Jamu Ginggang",
+    "founded": 1950,
+    "instagram": "",
+    "story": {
+      "id": "Jamu Ginggang memiliki perjalanan panjang yang berakar dari tradisi meracik jamu di lingkungan Kadipaten Pakualaman, Yogyakarta. Sejumlah sumber sejarah dan pemberitaan menyebut Mbah Joyo sebagai peracik atau tabib yang meramu jamu bagi keluarga Pakualaman. Racikan tersebut kemudian berkembang dan dikenal oleh masyarakat di luar lingkungan istana.\n\nPerjalanan usaha Jamu Ginggang sering ditelusuri sejak sekitar 1925, ketika racikan Mbah Joyo mulai dikenal. Pada 1950, Jamu Ginggang mulai hadir untuk masyarakat umum dan menetap di kawasan Jalan Masjid, Pakualaman, Yogyakarta. Karena itu, tahun 1950 dikenal sebagai tonggak berdirinya warung Jamu Ginggang yang masih dikenang hingga sekarang.\n\nResep dan keterampilan meracik jamu diwariskan lintas generasi. Pemberitaan mengenai Jamu Ginggang menyebut usaha ini telah diteruskan hingga generasi kelima. Dalam perjalanannya, Jamu Ginggang tetap lekat dengan tradisi jamu Jawa dan kawasan Pakualaman. Sejumlah proses pengolahan tradisional, seperti menumbuk dan menghaluskan bahan rempah, juga menjadi bagian dari identitas warung ini.\n\nHingga kini, Jamu Ginggang dikenal sebagai warung jamu tradisional yang berada di Jalan Masjid, Pakualaman, Kota Yogyakarta. Lokasi ini merupakan satu-satunya tempat Jamu Ginggang yang ditampilkan dalam layanan digital ini. Melalui website ini, pengunjung dapat mengenal cerita Jamu Ginggang, melihat pilihan menu, mempelajari informasi bahan yang tersedia, serta bertanya kepada Mbok Jamu sebelum memilih minuman.",
+      "en": "Jamu Ginggang has a long history rooted in the tradition of preparing herbal drinks in the Pakualaman principality of Yogyakarta. Historical accounts and news reports identify Mbah Joyo as a traditional healer who prepared herbal recipes for the Pakualaman family. These preparations later became known beyond the palace community.\n\nThe story of Jamu Ginggang is often traced to around 1925, when Mbah Joyo’s herbal preparations began to gain recognition. In 1950, Jamu Ginggang became available to the wider public and settled near Jalan Masjid in Pakualaman, Yogyakarta. The year 1950 is therefore widely remembered as the establishment of the public herbal shop.\n\nRecipes and preparation skills have been passed down through generations. Reports describe the business as having reached its fifth generation. Jamu Ginggang remains closely associated with Javanese herbal traditions and the Pakualaman area, including traditional methods of pounding and grinding herbs.\n\nToday, Jamu Ginggang is known as a traditional herbal shop on Jalan Masjid, Pakualaman, Yogyakarta. This digital service presents its single Yogyakarta location, menu selections, available ingredient information, and a way to ask Mbok Jamu for guidance.",
+      "zh": "Jamu Ginggang 的历史源于日惹 Pakualaman 地区的传统草本饮品制作。据历史资料和新闻报道，Mbah Joyo 曾为 Pakualaman 家族调配草本饮品，之后这些配方逐渐为宫外民众所知。\n\nJamu Ginggang 的历史通常追溯至约 1925 年。1950 年，这些草本饮品开始面向公众，并在日惹 Pakualaman 的 Jalan Masjid 一带固定经营，因此 1950 年常被视为其公开营业的重要起点。\n\n配方与制作技艺代代相传。媒体报道指出，这项事业已传至第五代，并继续保留爪哇传统草本饮品文化及传统研磨方式。\n\n如今，Jamu Ginggang 位于日惹 Pakualaman 的 Jalan Masjid。本数字服务仅展示日惹这一处地点，并提供菜单、原料信息及咨询服务。"
+    },
+    "hours": {
+      "id": "Buka setiap hari: 08.00 – 20.00 WIB",
+      "en": "Open daily: 08:00 – 20:00 WIB",
+      "zh": "每日营业：08:00 – 20:00 WIB"
+    }
+  },
+  "branches": {
+    "jogja": {
+      "id": "jogja",
+      "name": {
+        "id": "Yogyakarta",
+        "en": "Yogyakarta",
+        "zh": "日惹"
+      },
+      "address": "Jl. Masjid PA No. 32 Yogyakarta",
+      "whatsapp": "6281903744021"
+    }
+  },
+  "items": [
+    {
+      "id": "kunyit-asam",
+      "name": {
+        "id": "Kunyit Asam",
+        "en": "Kunyit Asam (Turmeric Tamarind)",
+        "zh": "姜黄罗望子饮 (Kunyit Asam)"
+      },
+      "price": 12000,
+      "isBestSeller": true,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/kunir_asem.jpg",
+      "ingredients": {
+        "id": [
+          "Kunyit Segar",
+          "Asam Jawa",
+          "Gula Aren"
+        ],
+        "en": [
+          "Fresh Turmeric",
+          "Tamarind",
+          "Palm Sugar"
+        ],
+        "zh": [
+          "新鲜姜黄",
+          "罗望子",
+          "棕榈糖"
+        ]
+      },
+      "benefit": {
+        "id": "Segar, asam manis alami. Dipercaya secara tradisional membantu menyegarkan badan dan melancarkan pencernaan sehari-hari.",
+        "en": "Refreshing natural sweet-tangy taste. Traditionally enjoyed to refresh the body and support daily digestion.",
+        "zh": "酸甜清爽。传统上常用于提神解乏与日常消化保养。"
+      },
+      "caution": {
+        "id": "Mengandung gula aren asli. Penderita diabetes & ibu hamil sebaiknya konsultasi dokter.",
+        "en": "Contains natural palm sugar. Diabetics and pregnant guests should consult a doctor.",
+        "zh": "含天然棕榈糖。糖尿病患者及孕妇饮用前请咨询医生。"
+      },
+      "tags": [
+        "segar",
+        "pencernaan",
+        "turis",
+        "tidak-pedas",
+        "kebugaran"
+      ],
+      "recommendationProfile": {
+        "eligible": true,
+        "symptoms": [
+          "nyeri-haid-ringan",
+          "ingin-minuman-segar"
+        ],
+        "traditionalUse": "Secara tradisional dikenal sebagai minuman kunyit-asam yang menyegarkan; sebagian tradisi mengonsumsinya saat menstruasi. Bukan obat pereda nyeri dan bukti klinis untuk nyeri haid terbatas.",
+        "note": "Jika nyeri haid berat, baru muncul, disertai pingsan/demam/perdarahan banyak, atau berulang mengganggu aktivitas, sarankan pemeriksaan tenaga kesehatan."
+      },
+      "dataStatus": "komposisi_awal_perlu_konfirmasi",
+      "priceStatus": "harga_menu_awal_perlu_verifikasi"
+    },
+    {
+      "id": "beras-kencur",
+      "name": {
+        "id": "Beras Kencur",
+        "en": "Beras Kencur (Spiced Rice Galangal)",
+        "zh": "米香沙姜饮 (Beras Kencur)"
+      },
+      "price": 12000,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/beras_kencur.jpg",
+      "ingredients": {
+        "id": [
+          "Beras Sangrai",
+          "Kencur",
+          "Jahe Ringan"
+        ],
+        "en": [
+          "Roasted Rice",
+          "Aromatic Galangal",
+          "Mild Ginger"
+        ],
+        "zh": [
+          "烘烤大米",
+          "沙姜",
+          "微辛生姜"
+        ]
+      },
+      "benefit": {
+        "id": "Lembut, manis hangat, dan tidak pahit. Dipercaya secara tradisional meredakan pegal setelah beraktivitas.",
+        "en": "Smooth, mildly sweet, warming, and never bitter. Traditionally enjoyed to soothe body fatigue after activity.",
+        "zh": "口感柔和香甜微温、不苦涩。传统上用于舒缓日常劳累与身体酸痛。"
+      },
+      "caution": {
+        "id": "Mengandung gula aren asli.",
+        "en": "Contains natural palm sugar.",
+        "zh": "含天然棕榈糖。"
+      },
+      "tags": [
+        "pegal",
+        "capek",
+        "tidak-pedas",
+        "tidak-pahit",
+        "manis",
+        "batuk-ringan"
+      ],
+      "recommendationProfile": {
+        "eligible": true,
+        "symptoms": [
+          "pegal-ringan",
+          "lelah-setelah-aktivitas",
+          "batuk-ringan"
+        ],
+        "traditionalUse": "Beras kencur mengandung kencur dan secara tradisional digunakan sebagai minuman herbal. Kencur dikenal dalam penggunaan tradisional untuk keluhan batuk ringan, tetapi produk ini bukan obat batuk dan tidak terbukti menyembuhkan penyebab batuk.",
+        "note": "Hanya minuman tradisional pendamping untuk kenyamanan, bukan pengobatan. Batuk disertai sesak napas, nyeri dada, darah, demam tinggi, atau berlangsung lama perlu diperiksa tenaga kesehatan."
+      },
+      "dataStatus": "komposisi_awal_perlu_konfirmasi",
+      "priceStatus": "harga_menu_awal_perlu_verifikasi"
+    },
+    {
+      "id": "temulawak",
+      "name": {
+        "id": "Temulawak",
+        "en": "Temulawak (Javanese Curcuma)",
+        "zh": "爪哇姜黄饮 (Temulawak)"
+      },
+      "price": 12000,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/temulawak.jpg",
+      "ingredients": {
+        "id": [
+          "Temulawak Asli",
+          "Kayu Manis"
+        ],
+        "en": [
+          "Javanese Ginger (Curcuma)",
+          "Cinnamon"
+        ],
+        "zh": [
+          "爪哇姜黄",
+          "肉桂"
+        ]
+      },
+      "benefit": {
+        "id": "Aroma rempah yang menenangkan, dipercaya secara tradisional membantu menjaga daya tahan tubuh dan menambah nafsu makan.",
+        "en": "Soothing earthy spice aroma, traditionally trusted to support general vitality and stimulate appetite.",
+        "zh": "草本香气醇厚舒缓，传统上用于增强体力与促进食欲。"
+      },
+      "caution": {
+        "id": "",
+        "en": "",
+        "zh": ""
+      },
+      "tags": [
+        "nafsu-makan",
+        "imun",
+        "daya-tahan"
+      ],
+      "recommendationProfile": {
+        "eligible": true,
+        "symptoms": [
+          "nafsu-makan-rendah"
+        ],
+        "traditionalUse": "Temulawak secara tradisional digunakan sebagai minuman herbal untuk membantu menjaga selera makan.",
+        "note": "Keluhan hilang nafsu makan yang menetap atau disertai penurunan berat badan perlu diperiksa."
+      },
+      "dataStatus": "komposisi_awal_perlu_konfirmasi",
+      "priceStatus": "harga_menu_awal_perlu_verifikasi"
+    },
+    {
+      "id": "pahitan",
+      "name": {
+        "id": "Pahitan",
+        "en": "Pahitan (Pure Bitter Herbal)",
+        "zh": "纯苦草本饮 (Pahitan)"
+      },
+      "price": 13000,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/paitan_brotowali.jpg",
+      "ingredients": {
+        "id": [
+          "Sambiloto",
+          "Brotowali"
+        ],
+        "en": [
+          "Andrographis (Sambiloto)",
+          "Heart-leaved Moonseed (Brotowali)"
+        ],
+        "zh": [
+          "穿心莲",
+          "宽筋藤"
+        ]
+      },
+      "benefit": {
+        "id": "Pahit murni tanpa tambahan gula, dipercaya secara tradisional membantu menyegarkan kulit dan metabolisme tubuh.",
+        "en": "Pure herbal bitterness with zero added sugar; traditionally enjoyed to support skin clarity and metabolism.",
+        "zh": "纯正草本苦味且无添加糖，传统上用于调理肤质与促进代谢。"
+      },
+      "caution": {
+        "id": "Tanpa gula (ramah bagi yang mengurangi manis). Tidak disarankan untuk ibu hamil tanpa anjuran dokter.",
+        "en": "Sugar-free (suitable for low-sugar preference). Pregnant guests should consult a doctor first.",
+        "zh": "无糖配方（适合控糖人士）。孕妇饮用前请先咨询医生。"
+      },
+      "tags": [
+        "tanpa-gula",
+        "gula",
+        "pahit",
+        "kulit"
+      ],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [],
+        "traditionalUse": "Informasi penggunaan tradisional pada produk ini tidak cukup untuk rekomendasi keluhan spesifik.",
+        "note": "Jangan merekomendasikan untuk diabetes, kolesterol, atau penyakit lain."
+      },
+      "dataStatus": "komposisi_awal_perlu_konfirmasi",
+      "priceStatus": "harga_menu_awal_perlu_verifikasi"
+    },
+    {
+      "id": "beras-kencur-botol",
+      "name": {
+        "id": "Beras Kencur Botol",
+        "en": "Beras Kencur Botol (Spiced Rice Galangal)",
+        "zh": "Beras Kencur Botol (Spiced Rice Galangal)"
+      },
+      "price": 15500,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/beras_kencur_botol.jpg",
+      "ingredients": {
+        "id": [
+          "Beras Sangrai",
+          "Kencur",
+          "Jahe Ringan"
+        ],
+        "en": [
+          "Roasted Rice",
+          "Aromatic Galangal",
+          "Mild Ginger"
+        ],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Varian botol dari Beras Kencur. Secara tradisional dikonsumsi untuk rasa pegal dan lelah setelah beraktivitas; manfaatnya bukan pengganti pengobatan.",
+        "en": "A botol form of Beras Kencur, traditionally consumed after activity. Not a substitute for medical care.",
+        "zh": "A botol form of Beras Kencur, traditionally consumed after activity. Not a substitute for medical care."
+      },
+      "caution": {
+        "id": "Mengandung gula aren sesuai racikan; konfirmasi komposisi pada kemasan/peracik.",
+        "en": "Contains palm sugar according to the recipe; confirm ingredients with staff.",
+        "zh": "Contains palm sugar according to the recipe; confirm ingredients with staff."
+      },
+      "tags": [
+        "pegal-ringan",
+        "lelah-setelah-aktivitas"
+      ],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [
+          "pegal-ringan",
+          "lelah-setelah-aktivitas"
+        ],
+        "traditionalUse": "Beras kencur secara tradisional dikonsumsi untuk rasa pegal dan lelah setelah beraktivitas.",
+        "note": "Jangan menyebutnya menyembuhkan nyeri otot atau penyakit."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Botol",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    },
+    {
+      "id": "beras-kencur-komplit",
+      "name": {
+        "id": "Beras Kencur Komplit",
+        "en": "Beras Kencur Komplit (Spiced Rice Galangal)",
+        "zh": "Beras Kencur Komplit (Spiced Rice Galangal)"
+      },
+      "price": 19500,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/beras_kencur_komplit.jpg",
+      "ingredients": {
+        "id": [
+          "Beras Sangrai",
+          "Kencur",
+          "Jahe Ringan"
+        ],
+        "en": [
+          "Roasted Rice",
+          "Aromatic Galangal",
+          "Mild Ginger"
+        ],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Varian komplit dari Beras Kencur. Secara tradisional dikonsumsi untuk rasa pegal dan lelah setelah beraktivitas; manfaatnya bukan pengganti pengobatan.",
+        "en": "A komplit form of Beras Kencur, traditionally consumed after activity. Not a substitute for medical care.",
+        "zh": "A komplit form of Beras Kencur, traditionally consumed after activity. Not a substitute for medical care."
+      },
+      "caution": {
+        "id": "Mengandung gula aren sesuai racikan; konfirmasi komposisi pada kemasan/peracik.",
+        "en": "Contains palm sugar according to the recipe; confirm ingredients with staff.",
+        "zh": "Contains palm sugar according to the recipe; confirm ingredients with staff."
+      },
+      "tags": [
+        "pegal-ringan",
+        "lelah-setelah-aktivitas"
+      ],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [
+          "pegal-ringan",
+          "lelah-setelah-aktivitas"
+        ],
+        "traditionalUse": "Beras kencur secara tradisional dikonsumsi untuk rasa pegal dan lelah setelah beraktivitas.",
+        "note": "Jangan menyebutnya menyembuhkan nyeri otot atau penyakit."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Komplit",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    },
+    {
+      "id": "beras-kencur-pedas",
+      "name": {
+        "id": "Beras Kencur Pedas",
+        "en": "Beras Kencur Pedas (Spiced Rice Galangal)",
+        "zh": "Beras Kencur Pedas (Spiced Rice Galangal)"
+      },
+      "price": 12500,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/beras_kencur_pedas.jpg",
+      "ingredients": {
+        "id": [
+          "Beras Sangrai",
+          "Kencur",
+          "Jahe Ringan"
+        ],
+        "en": [
+          "Roasted Rice",
+          "Aromatic Galangal",
+          "Mild Ginger"
+        ],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Varian varian pedas dari Beras Kencur. Secara tradisional dikonsumsi untuk rasa pegal dan lelah setelah beraktivitas; manfaatnya bukan pengganti pengobatan.",
+        "en": "A varian pedas form of Beras Kencur, traditionally consumed after activity. Not a substitute for medical care.",
+        "zh": "A varian pedas form of Beras Kencur, traditionally consumed after activity. Not a substitute for medical care."
+      },
+      "caution": {
+        "id": "Mengandung gula aren sesuai racikan; konfirmasi komposisi pada kemasan/peracik.",
+        "en": "Contains palm sugar according to the recipe; confirm ingredients with staff.",
+        "zh": "Contains palm sugar according to the recipe; confirm ingredients with staff."
+      },
+      "tags": [
+        "pegal-ringan",
+        "lelah-setelah-aktivitas"
+      ],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [],
+        "traditionalUse": "Komposisi khusus varian pedas belum terverifikasi.",
+        "note": "Konfirmasi bahan dan tingkat kepedasan kepada peracik; jangan rekomendasikan otomatis."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Varian pedas",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    },
+    {
+      "id": "beras-kencur-serbuk",
+      "name": {
+        "id": "Beras Kencur Serbuk",
+        "en": "Beras Kencur Serbuk (Spiced Rice Galangal)",
+        "zh": "Beras Kencur Serbuk (Spiced Rice Galangal)"
+      },
+      "price": 37500,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/beras_kencur_serbuk.jpg",
+      "ingredients": {
+        "id": [
+          "Beras Sangrai",
+          "Kencur",
+          "Jahe Ringan"
+        ],
+        "en": [
+          "Roasted Rice",
+          "Aromatic Galangal",
+          "Mild Ginger"
+        ],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Varian serbuk dari Beras Kencur. Secara tradisional dikonsumsi untuk rasa pegal dan lelah setelah beraktivitas; manfaatnya bukan pengganti pengobatan.",
+        "en": "A serbuk form of Beras Kencur, traditionally consumed after activity. Not a substitute for medical care.",
+        "zh": "A serbuk form of Beras Kencur, traditionally consumed after activity. Not a substitute for medical care."
+      },
+      "caution": {
+        "id": "Mengandung gula aren sesuai racikan; konfirmasi komposisi pada kemasan/peracik.",
+        "en": "Contains palm sugar according to the recipe; confirm ingredients with staff.",
+        "zh": "Contains palm sugar according to the recipe; confirm ingredients with staff."
+      },
+      "tags": [
+        "pegal-ringan",
+        "lelah-setelah-aktivitas"
+      ],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [
+          "pegal-ringan",
+          "lelah-setelah-aktivitas"
+        ],
+        "traditionalUse": "Beras kencur secara tradisional dikonsumsi untuk rasa pegal dan lelah setelah beraktivitas.",
+        "note": "Jangan menyebutnya menyembuhkan nyeri otot atau penyakit."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Serbuk",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    },
+    {
+      "id": "kunir-asam-botol",
+      "name": {
+        "id": "Kunir Asem Botol",
+        "en": "Kunir Asem Botol (Turmeric Tamarind)",
+        "zh": "Kunir Asem Botol (Turmeric Tamarind)"
+      },
+      "price": 15500,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/kunir_asem_botol.jpg",
+      "ingredients": {
+        "id": [
+          "Kunyit Segar",
+          "Asam Jawa",
+          "Gula Aren"
+        ],
+        "en": [
+          "Fresh Turmeric",
+          "Tamarind",
+          "Palm Sugar"
+        ],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Varian botol dari Kunir Asem. Minuman tradisional dengan rasa asam-manis yang menyegarkan; bukan obat untuk nyeri haid.",
+        "en": "A botol form of turmeric-tamarind drink, traditionally enjoyed for its refreshing sweet-tangy taste; not a treatment for menstrual pain.",
+        "zh": "A botol form of turmeric-tamarind drink, traditionally enjoyed for its refreshing sweet-tangy taste; not a treatment for menstrual pain."
+      },
+      "caution": {
+        "id": "Mengandung gula aren asli. Penderita diabetes & ibu hamil sebaiknya konsultasi dokter.",
+        "en": "Contains natural palm sugar. Diabetics and pregnant guests should consult a doctor.",
+        "zh": "Contains natural palm sugar. Diabetics and pregnant guests should consult a doctor."
+      },
+      "tags": [
+        "nyeri-haid-ringan",
+        "ingin-minuman-segar"
+      ],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [
+          "nyeri-haid-ringan",
+          "ingin-minuman-segar"
+        ],
+        "traditionalUse": "Secara tradisional dikenal sebagai minuman kunyit-asam yang menyegarkan; sebagian tradisi mengonsumsinya saat menstruasi. Bukan obat pereda nyeri dan bukti klinis untuk nyeri haid terbatas.",
+        "note": "Jika nyeri haid berat, baru muncul, disertai pingsan/demam/perdarahan banyak, atau berulang mengganggu aktivitas, sarankan pemeriksaan tenaga kesehatan."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Botol",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    },
+    {
+      "id": "kunir-asam-serbuk",
+      "name": {
+        "id": "Kunir Asem Serbuk",
+        "en": "Kunir Asem Serbuk (Turmeric Tamarind)",
+        "zh": "Kunir Asem Serbuk (Turmeric Tamarind)"
+      },
+      "price": 25000,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/kunir_asem_serbuk.jpg",
+      "ingredients": {
+        "id": [
+          "Kunyit Segar",
+          "Asam Jawa",
+          "Gula Aren"
+        ],
+        "en": [
+          "Fresh Turmeric",
+          "Tamarind",
+          "Palm Sugar"
+        ],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Varian serbuk dari Kunir Asem. Minuman tradisional dengan rasa asam-manis yang menyegarkan; bukan obat untuk nyeri haid.",
+        "en": "A serbuk form of turmeric-tamarind drink, traditionally enjoyed for its refreshing sweet-tangy taste; not a treatment for menstrual pain.",
+        "zh": "A serbuk form of turmeric-tamarind drink, traditionally enjoyed for its refreshing sweet-tangy taste; not a treatment for menstrual pain."
+      },
+      "caution": {
+        "id": "Mengandung gula aren asli. Penderita diabetes & ibu hamil sebaiknya konsultasi dokter.",
+        "en": "Contains natural palm sugar. Diabetics and pregnant guests should consult a doctor.",
+        "zh": "Contains natural palm sugar. Diabetics and pregnant guests should consult a doctor."
+      },
+      "tags": [
+        "nyeri-haid-ringan",
+        "ingin-minuman-segar"
+      ],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [
+          "nyeri-haid-ringan",
+          "ingin-minuman-segar"
+        ],
+        "traditionalUse": "Secara tradisional dikenal sebagai minuman kunyit-asam yang menyegarkan; sebagian tradisi mengonsumsinya saat menstruasi. Bukan obat pereda nyeri dan bukti klinis untuk nyeri haid terbatas.",
+        "note": "Jika nyeri haid berat, baru muncul, disertai pingsan/demam/perdarahan banyak, atau berulang mengganggu aktivitas, sarankan pemeriksaan tenaga kesehatan."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Serbuk",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    },
+    {
+      "id": "galian-singset",
+      "name": {
+        "id": "Galian Singset",
+        "en": "Galian Singset",
+        "zh": "Galian Singset"
+      },
+      "price": 8500,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/galian_singset.jpg",
+      "ingredients": {
+        "id": [],
+        "en": [],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Nama produk ditemukan dalam daftar jamu tradisional, tetapi komposisi khusus Jamu Ginggang belum terverifikasi. Tanyakan bahan, aturan konsumsi, dan kesesuaian kepada peracik.",
+        "en": "This product name appears in traditional jamu references, but Jamu Ginggang’s exact formula is unverified. Ask staff about ingredients and use.",
+        "zh": "This product name appears in traditional jamu references, but Jamu Ginggang’s exact formula is unverified. Ask staff about ingredients and use."
+      },
+      "caution": {
+        "id": "Jangan merekomendasikan untuk penurunan berat badan atau kondisi medis. Kehamilan, menyusui, dan gangguan ginjal memerlukan konsultasi tenaga kesehatan.",
+        "en": "Do not recommend for weight loss or medical conditions. Pregnancy, breastfeeding, and kidney conditions require medical advice.",
+        "zh": "Do not recommend for weight loss or medical conditions. Pregnancy, breastfeeding, and kidney conditions require medical advice."
+      },
+      "tags": [],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [],
+        "traditionalUse": "Belum ada informasi komposisi dan penggunaan yang cukup untuk rekomendasi keluhan.",
+        "note": "Jangan gunakan AI untuk menebak komposisi atau manfaat; arahkan pelanggan bertanya kepada peracik."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Minuman",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    },
+    {
+      "id": "jamu-godog",
+      "name": {
+        "id": "Jamu Godog",
+        "en": "Jamu Godog (Boiled Herbal Blend)",
+        "zh": "Jamu Godog (Boiled Herbal Blend)"
+      },
+      "price": 15000,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/jamu_godog.jpg",
+      "ingredients": {
+        "id": [],
+        "en": [],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Jamu godog adalah bentuk racikan bahan herbal kering yang direbus. Komposisi dan tujuan racikan pada produk Jamu Ginggang perlu dikonfirmasi.",
+        "en": "Jamu godog is a dried herbal blend prepared by boiling. Confirm Jamu Ginggang’s exact ingredients and intended use.",
+        "zh": "Jamu godog is a dried herbal blend prepared by boiling. Confirm Jamu Ginggang’s exact ingredients and intended use."
+      },
+      "caution": {
+        "id": "",
+        "en": "",
+        "zh": ""
+      },
+      "tags": [],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [],
+        "traditionalUse": "Belum ada informasi komposisi dan penggunaan yang cukup untuk rekomendasi keluhan.",
+        "note": "Jangan gunakan AI untuk menebak komposisi atau manfaat; arahkan pelanggan bertanya kepada peracik."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Racikan rebus",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    },
+    {
+      "id": "jamu-sachet",
+      "name": {
+        "id": "Jamu Sachet",
+        "en": "Jamu Sachet",
+        "zh": "Jamu Sachet"
+      },
+      "price": 15000,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/jamu_sachet.jpg",
+      "ingredients": {
+        "id": [],
+        "en": [],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Produk jamu dalam kemasan sachet. Jenis bahan, takaran, dan aturan seduh belum terverifikasi dari data yang tersedia.",
+        "en": "A sachet-format herbal product. Ingredients, serving size, and preparation instructions are not yet verified.",
+        "zh": "A sachet-format herbal product. Ingredients, serving size, and preparation instructions are not yet verified."
+      },
+      "caution": {
+        "id": "Ikuti petunjuk pada kemasan dan tanyakan komposisi kepada penjual.",
+        "en": "Follow the package instructions and ask staff to confirm ingredients.",
+        "zh": "Follow the package instructions and ask staff to confirm ingredients."
+      },
+      "tags": [],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [],
+        "traditionalUse": "Belum ada informasi komposisi dan penggunaan yang cukup untuk rekomendasi keluhan.",
+        "note": "Jangan gunakan AI untuk menebak komposisi atau manfaat; arahkan pelanggan bertanya kepada peracik."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Sachet",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    },
+    {
+      "id": "jamu-sawan-tahun",
+      "name": {
+        "id": "Jamu Sawan Tahun",
+        "en": "Jamu Sawan Tahun",
+        "zh": "Jamu Sawan Tahun"
+      },
+      "price": 8500,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/jamu_sawan_tahun.jpg",
+      "ingredients": {
+        "id": [],
+        "en": [],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Nama produk tercatat dalam katalog foto, tetapi komposisi dan penggunaan tradisional khusus produk ini belum terverifikasi. Jangan gunakan untuk menangani kejang, demam, atau kondisi darurat.",
+        "en": "The product name appears in the photo catalogue, but its exact formula and traditional use are unverified. Never use it to manage seizures, fever, or emergencies.",
+        "zh": "The product name appears in the photo catalogue, but its exact formula and traditional use are unverified. Never use it to manage seizures, fever, or emergencies."
+      },
+      "caution": {
+        "id": "Jika ada kejang, penurunan kesadaran, atau demam tinggi, segera cari pertolongan medis.",
+        "en": "Seizures, altered consciousness, or high fever require urgent medical attention.",
+        "zh": "Seizures, altered consciousness, or high fever require urgent medical attention."
+      },
+      "tags": [],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [],
+        "traditionalUse": "Belum ada informasi komposisi dan penggunaan yang cukup untuk rekomendasi keluhan.",
+        "note": "Jangan gunakan AI untuk menebak komposisi atau manfaat; arahkan pelanggan bertanya kepada peracik."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Minuman",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    },
+    {
+      "id": "parem",
+      "name": {
+        "id": "Parem",
+        "en": "Parem",
+        "zh": "Parem"
+      },
+      "price": 8500,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/parem.jpg",
+      "ingredients": {
+        "id": [],
+        "en": [],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Produk bernama Parem. Cara penggunaan dan komposisi belum terverifikasi; tanyakan kepada peracik apakah produk ini untuk pemakaian luar atau diminum.",
+        "en": "A product named Parem. Its ingredients and whether it is for external or oral use are unverified; ask staff before use.",
+        "zh": "A product named Parem. Its ingredients and whether it is for external or oral use are unverified; ask staff before use."
+      },
+      "caution": {
+        "id": "Jangan diminum atau dioleskan sebelum cara penggunaan dipastikan.",
+        "en": "Do not ingest or apply until its intended use is confirmed.",
+        "zh": "Do not ingest or apply until its intended use is confirmed."
+      },
+      "tags": [],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [],
+        "traditionalUse": "Belum ada informasi komposisi dan penggunaan yang cukup untuk rekomendasi keluhan.",
+        "note": "Jangan gunakan AI untuk menebak komposisi atau manfaat; arahkan pelanggan bertanya kepada peracik."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Produk",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    },
+    {
+      "id": "parem-botol",
+      "name": {
+        "id": "Parem Botol",
+        "en": "Parem Bottle",
+        "zh": "Parem Bottle"
+      },
+      "price": 13500,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/parem_botol.jpg",
+      "ingredients": {
+        "id": [],
+        "en": [],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Varian kemasan botol Parem. Komposisi dan cara penggunaan perlu dikonfirmasi kepada peracik.",
+        "en": "Bottle presentation of Parem. Confirm ingredients and intended use with staff.",
+        "zh": "Bottle presentation of Parem. Confirm ingredients and intended use with staff."
+      },
+      "caution": {
+        "id": "Jangan diminum atau dioleskan sebelum cara penggunaan dipastikan.",
+        "en": "Do not ingest or apply until its intended use is confirmed.",
+        "zh": "Do not ingest or apply until its intended use is confirmed."
+      },
+      "tags": [],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [],
+        "traditionalUse": "Belum ada informasi komposisi dan penggunaan yang cukup untuk rekomendasi keluhan.",
+        "note": "Jangan gunakan AI untuk menebak komposisi atau manfaat; arahkan pelanggan bertanya kepada peracik."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Botol",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    },
+    {
+      "id": "sehat-pria",
+      "name": {
+        "id": "Sehat Pria",
+        "en": "Sehat Pria (Men’s Herbal Blend)",
+        "zh": "Sehat Pria (Men’s Herbal Blend)"
+      },
+      "price": 8500,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/sehat_pria.jpg",
+      "ingredients": {
+        "id": [],
+        "en": [],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Nama produk tradisional yang tercantum dalam katalog Jamu Ginggang. Komposisi dan klaim manfaat spesifik belum terverifikasi.",
+        "en": "A traditional product listed in Jamu Ginggang references. Its exact ingredients and specific benefits are unverified.",
+        "zh": "A traditional product listed in Jamu Ginggang references. Its exact ingredients and specific benefits are unverified."
+      },
+      "caution": {
+        "id": "Bukan pengganti pemeriksaan atau pengobatan masalah kesehatan pria.",
+        "en": "Not a substitute for assessment or treatment of men’s health concerns.",
+        "zh": "Not a substitute for assessment or treatment of men’s health concerns."
+      },
+      "tags": [],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [],
+        "traditionalUse": "Belum ada informasi komposisi dan penggunaan yang cukup untuk rekomendasi keluhan.",
+        "note": "Jangan gunakan AI untuk menebak komposisi atau manfaat; arahkan pelanggan bertanya kepada peracik."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Minuman",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    },
+    {
+      "id": "sehat-pria-komplit",
+      "name": {
+        "id": "Sehat Pria Komplit",
+        "en": "Sehat Pria Komplit",
+        "zh": "Sehat Pria Komplit"
+      },
+      "price": 15000,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/sehat_pria_komplit.jpg",
+      "ingredients": {
+        "id": [],
+        "en": [],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Varian komplit Sehat Pria. Komposisi tambahan dan perbedaan dengan varian biasa perlu dikonfirmasi kepada peracik.",
+        "en": "Complete version of Sehat Pria. Confirm added ingredients and differences with staff.",
+        "zh": "Complete version of Sehat Pria. Confirm added ingredients and differences with staff."
+      },
+      "caution": {
+        "id": "Bukan pengganti pemeriksaan atau pengobatan masalah kesehatan pria.",
+        "en": "Not a substitute for assessment or treatment of men’s health concerns.",
+        "zh": "Not a substitute for assessment or treatment of men’s health concerns."
+      },
+      "tags": [],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [],
+        "traditionalUse": "Belum ada informasi komposisi dan penggunaan yang cukup untuk rekomendasi keluhan.",
+        "note": "Jangan gunakan AI untuk menebak komposisi atau manfaat; arahkan pelanggan bertanya kepada peracik."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Komplit",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    },
+    {
+      "id": "sehat-wanita",
+      "name": {
+        "id": "Sehat Wanita",
+        "en": "Sehat Wanita (Women’s Herbal Blend)",
+        "zh": "Sehat Wanita (Women’s Herbal Blend)"
+      },
+      "price": 8500,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/sehat_wanita.jpg",
+      "ingredients": {
+        "id": [],
+        "en": [],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Nama produk tradisional yang tercantum dalam katalog Jamu Ginggang. Komposisi dan klaim manfaat spesifik belum terverifikasi.",
+        "en": "A traditional product listed in Jamu Ginggang references. Its exact ingredients and specific benefits are unverified.",
+        "zh": "A traditional product listed in Jamu Ginggang references. Its exact ingredients and specific benefits are unverified."
+      },
+      "caution": {
+        "id": "Kehamilan, menyusui, nyeri haid berat, atau perdarahan tidak biasa memerlukan konsultasi tenaga kesehatan.",
+        "en": "Pregnancy, breastfeeding, severe menstrual pain, or unusual bleeding require medical advice.",
+        "zh": "Pregnancy, breastfeeding, severe menstrual pain, or unusual bleeding require medical advice."
+      },
+      "tags": [],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [],
+        "traditionalUse": "Belum ada informasi komposisi dan penggunaan yang cukup untuk rekomendasi keluhan.",
+        "note": "Jangan gunakan AI untuk menebak komposisi atau manfaat; arahkan pelanggan bertanya kepada peracik."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Minuman",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    },
+    {
+      "id": "sehat-wanita-komplit",
+      "name": {
+        "id": "Sehat Wanita Komplit",
+        "en": "Sehat Wanita Komplit",
+        "zh": "Sehat Wanita Komplit"
+      },
+      "price": 15000,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/sehat_wanita_komplit.jpg",
+      "ingredients": {
+        "id": [],
+        "en": [],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Varian komplit Sehat Wanita. Komposisi tambahan dan perbedaan dengan varian biasa perlu dikonfirmasi kepada peracik.",
+        "en": "Complete version of Sehat Wanita. Confirm added ingredients and differences with staff.",
+        "zh": "Complete version of Sehat Wanita. Confirm added ingredients and differences with staff."
+      },
+      "caution": {
+        "id": "Kehamilan, menyusui, nyeri haid berat, atau perdarahan tidak biasa memerlukan konsultasi tenaga kesehatan.",
+        "en": "Pregnancy, breastfeeding, severe menstrual pain, or unusual bleeding require medical advice.",
+        "zh": "Pregnancy, breastfeeding, severe menstrual pain, or unusual bleeding require medical advice."
+      },
+      "tags": [],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [],
+        "traditionalUse": "Belum ada informasi komposisi dan penggunaan yang cukup untuk rekomendasi keluhan.",
+        "note": "Jangan gunakan AI untuk menebak komposisi atau manfaat; arahkan pelanggan bertanya kepada peracik."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Komplit",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    },
+    {
+      "id": "temulawak-serbuk",
+      "name": {
+        "id": "Temulawak Serbuk",
+        "en": "Temulawak Powder",
+        "zh": "Temulawak Powder"
+      },
+      "price": 31500,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/temulawak_serbuk.jpg",
+      "ingredients": {
+        "id": [
+          "Temulawak Asli",
+          "Kayu Manis"
+        ],
+        "en": [
+          "Javanese Ginger (Curcuma)",
+          "Cinnamon"
+        ],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Varian serbuk Temulawak. Secara tradisional temulawak digunakan sebagai minuman herbal untuk membantu menjaga selera makan.",
+        "en": "Powder form of Temulawak, traditionally used as an herbal drink to support appetite.",
+        "zh": "Powder form of Temulawak, traditionally used as an herbal drink to support appetite."
+      },
+      "caution": {
+        "id": "",
+        "en": "",
+        "zh": ""
+      },
+      "tags": [
+        "nafsu-makan-rendah"
+      ],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [
+          "nafsu-makan-rendah"
+        ],
+        "traditionalUse": "Temulawak secara tradisional digunakan sebagai minuman herbal untuk membantu menjaga selera makan.",
+        "note": "Keluhan hilang nafsu makan yang menetap atau disertai penurunan berat badan perlu diperiksa."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Serbuk",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    },
+    {
+      "id": "uyup-uyup",
+      "name": {
+        "id": "Uyup-Uyup",
+        "en": "Uyup-Uyup (Gepyokan)",
+        "zh": "Uyup-Uyup (Gepyokan)"
+      },
+      "price": 8500,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/uyup_uyup.jpg",
+      "ingredients": {
+        "id": [
+          "Komposisi racikan Jamu Ginggang belum dikonfirmasi"
+        ],
+        "en": [],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Uyup-uyup/gepyokan dikenal dalam tradisi jamu dengan racikan empon-empon yang dapat berbeda antarperacik. Komposisi produk Jamu Ginggang perlu dikonfirmasi; tidak direkomendasikan otomatis untuk ibu menyusui.",
+        "en": "Uyup-uyup/gepyokan is a traditional herbal blend whose ingredients vary by maker. Confirm Jamu Ginggang’s formula; do not automatically recommend during breastfeeding.",
+        "zh": "Uyup-uyup/gepyokan is a traditional herbal blend whose ingredients vary by maker. Confirm Jamu Ginggang’s formula; do not automatically recommend during breastfeeding."
+      },
+      "caution": {
+        "id": "Ibu menyusui, hamil, atau menggunakan obat perlu berkonsultasi dengan tenaga kesehatan sebelum mengonsumsi racikan herbal.",
+        "en": "Breastfeeding or pregnant customers, or those taking medication, should consult a healthcare professional before use.",
+        "zh": "Breastfeeding or pregnant customers, or those taking medication, should consult a healthcare professional before use."
+      },
+      "tags": [],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [],
+        "traditionalUse": "Belum ada informasi komposisi dan penggunaan yang cukup untuk rekomendasi keluhan.",
+        "note": "Jangan gunakan AI untuk menebak komposisi atau manfaat; arahkan pelanggan bertanya kepada peracik."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Minuman",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    },
+    {
+      "id": "uyup-uyup-botol",
+      "name": {
+        "id": "Uyup-Uyup Botol",
+        "en": "Uyup-Uyup Bottle",
+        "zh": "Uyup-Uyup Bottle"
+      },
+      "price": 15500,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/uyup_uyup_botol.jpg",
+      "ingredients": {
+        "id": [
+          "Komposisi racikan Jamu Ginggang belum dikonfirmasi"
+        ],
+        "en": [],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Varian botol Uyup-Uyup/gepyokan. Komposisi racikan dapat berbeda antarperacik dan perlu dikonfirmasi.",
+        "en": "Bottle version of Uyup-Uyup/gepyokan. Ingredients can vary by maker and need confirmation.",
+        "zh": "Bottle version of Uyup-Uyup/gepyokan. Ingredients can vary by maker and need confirmation."
+      },
+      "caution": {
+        "id": "Ibu menyusui, hamil, atau menggunakan obat perlu berkonsultasi dengan tenaga kesehatan sebelum mengonsumsi racikan herbal.",
+        "en": "Breastfeeding or pregnant customers, or those taking medication, should consult a healthcare professional before use.",
+        "zh": "Breastfeeding or pregnant customers, or those taking medication, should consult a healthcare professional before use."
+      },
+      "tags": [],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [],
+        "traditionalUse": "Belum ada informasi komposisi dan penggunaan yang cukup untuk rekomendasi keluhan.",
+        "note": "Jangan gunakan AI untuk menebak komposisi atau manfaat; arahkan pelanggan bertanya kepada peracik."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Botol",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    },
+    {
+      "id": "watukan",
+      "name": {
+        "id": "Watukan",
+        "en": "Watukan (Traditional Herbal Drink)",
+        "zh": "Watukan (Traditional Herbal Drink)"
+      },
+      "price": 13500,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/watukan.jpg",
+      "ingredients": {
+        "id": [],
+        "en": [],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Nama produk mengarah pada minuman tradisional untuk keluhan watuk/batuk, tetapi komposisi Jamu Ginggang belum terverifikasi. AI tidak boleh menganggapnya obat batuk.",
+        "en": "The name suggests a traditional drink associated with cough, but Jamu Ginggang’s ingredients are unverified. AI must not present it as cough medicine.",
+        "zh": "The name suggests a traditional drink associated with cough, but Jamu Ginggang’s ingredients are unverified. AI must not present it as cough medicine."
+      },
+      "caution": {
+        "id": "Batuk dengan sesak, darah, demam tinggi, nyeri dada, atau berlangsung lama perlu diperiksa tenaga kesehatan.",
+        "en": "Cough with shortness of breath, blood, high fever, chest pain, or prolonged symptoms needs medical assessment.",
+        "zh": "Cough with shortness of breath, blood, high fever, chest pain, or prolonged symptoms needs medical assessment."
+      },
+      "tags": [],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [],
+        "traditionalUse": "Belum ada informasi komposisi dan penggunaan yang cukup untuk rekomendasi keluhan.",
+        "note": "Jangan gunakan AI untuk menebak komposisi atau manfaat; arahkan pelanggan bertanya kepada peracik."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Minuman",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    },
+    {
+      "id": "watukan-botol",
+      "name": {
+        "id": "Watukan Botol",
+        "en": "Watukan Bottle",
+        "zh": "Watukan Bottle"
+      },
+      "price": 25500,
+      "isBestSeller": false,
+      "available": true,
+      "variants": [
+        "Hangat",
+        "Es"
+      ],
+      "image": "images/watukan_botol.jpg",
+      "ingredients": {
+        "id": [],
+        "en": [],
+        "zh": []
+      },
+      "benefit": {
+        "id": "Varian botol Watukan. Komposisi dan penggunaan tradisional perlu dikonfirmasi; bukan pengganti obat atau pemeriksaan batuk.",
+        "en": "Bottle version of Watukan. Confirm ingredients and traditional use; it is not a substitute for cough treatment or medical assessment.",
+        "zh": "Bottle version of Watukan. Confirm ingredients and traditional use; it is not a substitute for cough treatment or medical assessment."
+      },
+      "caution": {
+        "id": "Batuk dengan sesak, darah, demam tinggi, nyeri dada, atau berlangsung lama perlu diperiksa tenaga kesehatan.",
+        "en": "Cough with shortness of breath, blood, high fever, chest pain, or prolonged symptoms needs medical assessment.",
+        "zh": "Cough with shortness of breath, blood, high fever, chest pain, or prolonged symptoms needs medical assessment."
+      },
+      "tags": [],
+      "recommendationProfile": {
+        "eligible": false,
+        "symptoms": [],
+        "traditionalUse": "Belum ada informasi komposisi dan penggunaan yang cukup untuk rekomendasi keluhan.",
+        "note": "Jangan gunakan AI untuk menebak komposisi atau manfaat; arahkan pelanggan bertanya kepada peracik."
+      },
+      "dataStatus": "perlu_konfirmasi",
+      "form": "Botol",
+      "priceStatus": "estimasi_proyek_perlu_konfirmasi"
+    }
+  ]
+}
