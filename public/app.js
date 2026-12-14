@@ -14,7 +14,7 @@ const UI_TEXT = {
     mbokCaption: 'Panduan Jamu Tradisional Sejak 1950',
     chatPlaceholder: 'Ceritakan keluhan Anda...',
     chipPegal: 'Pegal Linu',
-    chipAngin: 'Masuk Angin',
+    chipAngin: 'Perut Kembung / Meriang',
     chipTidur: 'Susah Tidur',
     chipNafsu: 'Kurang Nafsu Makan',
     chipTourist: "I'm a Tourist",
@@ -50,7 +50,7 @@ const UI_TEXT = {
     navMenu: 'Menu Book',
     navStory: 'Since 1950',
     heroGreeting: 'Welcome! How is your body feeling today?',
-    heroSubtitle: 'Heritage Herbal Guide Since 1950 — Pick a feeling below or ask Mbok Jamu directly.',
+    heroSubtitle: 'Heritage Herbal Guide Since 1950 Pick a feeling below or ask Mbok Jamu directly',
     mbokBadge: 'Ask Mbok Jamu',
     mbokCaption: 'Traditional Herbal Guide Since 1950',
     chatPlaceholder: 'Tell Mbok Jamu how you feel...',
@@ -135,8 +135,8 @@ const QUICK_PROMPTS = {
   },
 
   masukAngin: {
-    id: 'Saya merasa masuk angin. Tolong rekomendasikan pilihan jamu tradisional dari menu.',
-    en: 'I feel unwell with chills. Please recommend a traditional drink from the menu.',
+    id: 'Saya merasa perut kembung atau meriang. Tolong rekomendasikan pilihan minuman tradisional dari menu.',
+    en: 'I feel bloated or have chills. Please recommend a traditional drink from the menu.',
   },
 
   susahTidur: {
@@ -705,7 +705,6 @@ function getRecommendationIntent(message) {
     return 'medical-caution';
   }
 
-  // Batuk dan pilek harus diperiksa sebelum aturan batuk atau pilek tunggal.
   if (
     /batuk|cough/.test(q) &&
     /pilek|flu|common cold|runny nose|cold symptoms/.test(q)
@@ -727,7 +726,11 @@ function getRecommendationIntent(message) {
     return 'throat';
   }
 
-  if (/masuk angin|wind chill|chills|meriang/.test(q)) {
+  if (/kembung|begah|bloating|bloat|meriang|chills/.test(q)) {
+    return 'bloating-chills';
+  }
+
+  if (/masuk angin|wind chill/.test(q)) {
     return 'masuk-angin';
   }
 
@@ -737,6 +740,10 @@ function getRecommendationIntent(message) {
 
   if (/nafsu makan|kurang nafsu|appetite|low appetite/.test(q)) {
     return 'appetite';
+  }
+
+  if (/susah tidur|sulit tidur|insomnia|trouble sleeping|sleep problem/.test(q)) {
+    return 'sleep';
   }
 
   if (/pencernaan|gangguan pencernaan|perut tidak nyaman|digestion|digestive/.test(q)) {
@@ -763,14 +770,6 @@ function getRecommendationIntent(message) {
     return 'tourist';
   }
 
-  if (/susah tidur|sulit tidur|insomnia|trouble sleeping|sleep problem/.test(q)) {
-    return 'sleep';
-  }
-
-  if (/kembung|begah|bloating|bloat/.test(q)) {
-    return 'bloating';
-  }
-
   if (/pusing|sakit kepala|headache|dizzy|migraine/.test(q)) {
     return 'headache';
   }
@@ -788,8 +787,10 @@ function getFallbackRecommendationIds(message) {
     cold: ['wedang-jahe', 'watukan'],
     throat: ['wedang-jahe'],
     'masuk-angin': ['cabe-puyang'],
-    pegal: ['cabe-puyang', 'beras-kencur'],
+    'bloating-chills': ['wedang-jahe'],
+    pegal: ['cabe-puyang'],
     appetite: ['temulawak'],
+    sleep: ['beras-kencur-komplit'],
     digestion: ['kunyit-asam'],
     'sugar-free': ['pahitan'],
     'skin-metabolism': ['pahitan'],
@@ -927,7 +928,7 @@ function showAiReply({ replyText, itemId, itemIds, variant, note }) {
       ? [itemId]
       : [];
 
-  const uniqueIds = [...new Set(requestedIds)].slice(0, 2);
+  const uniqueIds = [...new Set(requestedIds)].slice(0, 3);
 
   const eligibleItems = uniqueIds
     .map((id) => getItemById(id))
@@ -1052,16 +1053,29 @@ function localFallbackReply(message) {
     };
   }
 
+  if (intent === 'bloating-chills') {
+    return {
+      replyText: state.lang === 'en'
+        ? 'For a traditional warm drink option, Mbok suggests Wedang Jahe. It is not a treatment for bloating or chills.'
+        : 'Untuk pilihan minuman tradisional hangat, Mbok menyarankan Wedang Jahe. Minuman ini bukan pengobatan untuk kembung atau meriang.',
+      itemIds: ['wedang-jahe'],
+      variant: 'Hangat',
+      note: state.lang === 'en'
+        ? 'Seek medical advice if symptoms are severe, persistent, or accompanied by high fever or vomiting.'
+        : 'Jika keluhan berat, menetap, atau disertai demam tinggi maupun muntah, periksa ke tenaga kesehatan.',
+    };
+  }
+
   if (intent === 'pegal') {
     return {
       replyText: state.lang === 'en'
-        ? 'For a traditional drink after activities, Mbok suggests Cabe Puyang and Beras Kencur. These drinks are not treatments for muscle pain.'
-        : 'Untuk pilihan minuman tradisional setelah beraktivitas, Mbok menyarankan Cabe Puyang dan Beras Kencur. Keduanya bukan pengobatan untuk nyeri otot.',
-      itemIds: ['cabe-puyang', 'beras-kencur'],
+        ? 'For a traditional drink after activities, Mbok suggests Cabe Puyang. This traditional drink is not a treatment for muscle pain.'
+        : 'Untuk pilihan minuman tradisional setelah beraktivitas, Mbok menyarankan Cabe Puyang. Minuman tradisional ini bukan pengobatan untuk nyeri otot.',
+      itemIds: ['cabe-puyang'],
       variant: 'Hangat',
       note: state.lang === 'en'
-        ? 'Both products may contain sugar. Check the ingredients if you have dietary restrictions.'
-        : 'Kedua produk dapat mengandung gula. Perhatikan komposisinya jika memiliki pantangan konsumsi.',
+        ? 'Check the ingredients if you have dietary restrictions.'
+        : 'Perhatikan komposisinya jika memiliki pantangan konsumsi.',
     };
   }
 
@@ -1073,6 +1087,19 @@ function localFallbackReply(message) {
       itemIds: ['temulawak'],
       variant: 'Hangat',
       note: '',
+    };
+  }
+
+  if (intent === 'sleep') {
+    return {
+      replyText: state.lang === 'en'
+        ? 'Mbok suggests Beras Kencur Komplit as a traditional drink option. It is not a sleep aid or a treatment for insomnia. If the problem continues, consider consulting a healthcare professional.'
+        : 'Mbok menyarankan Beras Kencur Komplit sebagai pilihan minuman tradisional. Minuman ini bukan obat tidur atau pengobatan insomnia. Jika keluhan berlanjut, pertimbangkan untuk berkonsultasi dengan tenaga kesehatan.',
+      itemIds: ['beras-kencur-komplit'],
+      variant: 'Hangat',
+      note: state.lang === 'en'
+        ? 'Traditional drinks are not a substitute for medical care.'
+        : 'Minuman tradisional bukan pengganti pemeriksaan atau pengobatan medis.',
     };
   }
 
@@ -1147,24 +1174,6 @@ function localFallbackReply(message) {
       note: state.lang === 'en'
         ? 'Please check the ingredients if you have allergies or dietary restrictions.'
         : 'Perhatikan komposisi jika memiliki alergi atau pantangan konsumsi.',
-    };
-  }
-
-  if (intent === 'sleep') {
-    return {
-      ...noMatch,
-      replyText: state.lang === 'en'
-        ? 'Mbok does not have verified information that a menu item can help with sleep problems. These drinks are not sleep aids. If the problem continues, consider consulting a healthcare professional.'
-        : 'Mbok belum memiliki informasi terverifikasi bahwa produk dalam menu dapat membantu mengatasi susah tidur. Jamu dalam menu bukan obat tidur. Jika keluhan berlanjut, pertimbangkan untuk berkonsultasi dengan tenaga kesehatan.',
-    };
-  }
-
-  if (intent === 'bloating') {
-    return {
-      ...noMatch,
-      replyText: state.lang === 'en'
-        ? 'Bloating can have various causes. Mbok does not have enough verified information to recommend a specific jamu for this symptom. Seek medical advice if it is severe or persistent.'
-        : 'Kembung dapat memiliki berbagai penyebab. Mbok belum memiliki informasi terverifikasi yang cukup untuk merekomendasikan jamu khusus bagi keluhan ini. Jika berat atau menetap, periksa ke tenaga kesehatan.',
     };
   }
 
@@ -1245,11 +1254,6 @@ async function handleChatSubmit(event, messageOverride) {
     const intent = getRecommendationIntent(message);
     const deterministicFallback = localFallbackReply(message);
 
-    /*
-      Untuk keluhan yang sudah memiliki pemetaan produk,
-      gunakan pemetaan yang telah ditentukan.
-      Ini mencegah backend memilih produk yang tidak sesuai.
-    */
     const hasDeterministicRule =
       intent !== 'unknown' &&
       intent !== 'medical-caution';
@@ -1291,7 +1295,7 @@ async function handleChatSubmit(event, messageOverride) {
 
     recommendedIds = [...new Set(recommendedIds)]
       .filter((id) => isEligibleAiItem(getItemById(id)))
-      .slice(0, 2);
+      .slice(0, 3);
 
     state.chatHistory.push({
       role: 'user',
@@ -1328,7 +1332,7 @@ async function handleChatSubmit(event, messageOverride) {
 
     fallbackIds = [...new Set(fallbackIds)]
       .filter((id) => isEligibleAiItem(getItemById(id)))
-      .slice(0, 2);
+      .slice(0, 3);
 
     let replyText = fallback.replyText || '';
 
