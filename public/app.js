@@ -1,3 +1,4 @@
+
 /* Jamu Ginggang Frontend Controller (Mobile + Desktop Responsive, Rp 0 Hybrid AI) */
 
 const UI_TEXT = {
@@ -123,51 +124,26 @@ const UI_TEXT = {
   },
 };
 
-const QUICK_RECOMMENDATIONS = {
+const QUICK_PROMPTS = {
   pegal: {
-    itemId: 'beras-kencur',
-    variant: 'Hangat',
-    reply: {
-      id: 'Untuk badan pegal tanpa rasa pedas, Mbok sarankan Beras Kencur hangat. Rasanya lembut, manis hangat, dan nyaman di perut.',
-      en: 'For body aches without spiciness, Mbok recommends warm Beras Kencur. Smooth, mildly sweet, and gentle on the stomach.',
-      zh: '若身体酸痛且不喜欢辛辣，建议选择温热的 Beras Kencur，口感柔和微甜。',
-    },
+    id: 'Badan saya pegal dan capek setelah beraktivitas. Apakah ada pilihan jamu yang sesuai?',
+    en: 'My body feels sore and tired after activities. Is there a suitable traditional drink?',
   },
   masukAngin: {
-    itemId: null,
-    variant: 'Hangat',
-    reply: {
-      id: 'Untuk kembung atau badan terasa tidak enak, Mbok perlu tahu gejala lain yang dirasakan. Menu saat ini belum memiliki informasi produk yang cukup untuk rekomendasi khusus. Ceritakan keluhan yang paling terasa ya.',
-      en: 'For bloating or feeling unwell, Mbok needs to know more about your symptoms. The current menu does not have enough verified information for a specific recommendation.',
-      zh: '若感到腹胀或身体不适，Mbok 需要了解更多症状。目前菜单没有足够可靠的信息来提供针对性推荐。',
-    },
+    id: 'Saya merasa kembung dan badan kurang nyaman. Apakah ada pilihan menu yang sesuai?',
+    en: 'I feel bloated and unwell. Is there a suitable drink on the menu?',
   },
   susahTidur: {
-    itemId: null,
-    variant: 'Hangat',
-    reply: {
-      id: 'Untuk membantu tubuh lebih nyaman sebelum tidur, Mbok belum menemukan produk dalam menu yang informasinya cukup terverifikasi untuk direkomendasikan khusus. Bila sulit tidur terus berulang, cari tahu penyebabnya dan konsultasikan dengan tenaga kesehatan.',
-      en: 'For comfort before sleep, the current menu does not have enough verified information for a specific jamu recommendation.',
-      zh: '若想在睡前放松，目前菜单尚无足够可靠的信息可作针对性草本饮品推荐。',
-    },
+    id: 'Saya sedang susah tidur. Apakah ada jamu dalam menu yang cocok untuk kondisi ini?',
+    en: 'I am having trouble sleeping. Is there a suitable herbal drink on the menu?',
   },
   nafsuMakan: {
-    itemId: 'temulawak',
-    variant: 'Hangat',
-    reply: {
-      id: 'Untuk membantu menjaga daya tahan tubuh dan menambah nafsu makan secara alami, paling pas minum Temulawak.',
-      en: 'To naturally support appetite and daily vitality, Temulawak (Javanese curcuma) is our classic choice.',
-      zh: '若想增进食欲并保持精力，经典的爪哇姜黄饮 Temulawak 是很好的选择。',
-    },
+    id: 'Saya sedang kurang nafsu makan. Apakah ada pilihan jamu tradisional yang sesuai?',
+    en: 'I have a low appetite. Is there a suitable traditional herbal drink?',
   },
   tourist: {
-    itemId: 'kunyit-asam',
-    variant: 'Es',
-    reply: {
-      id: 'Sugeng rawuh! Untuk pertama kali mencoba jamu, Kunyit Asam paling ramah di lidah—segar, manis-asam alami, dan jadi favorit pengunjung.',
-      en: 'Welcome! For first-time visitors, Kunyit Asam (Turmeric Tamarind) is our #1 Best Seller—refreshing, tangy-sweet, and never bitter!',
-      zh: '欢迎！初次体验传统草本饮品，最推荐我们的招牌热销 Kunyit Asam（姜黄罗望子），酸甜爽口不苦涩！',
-    },
+    id: 'I am a tourist visiting Yogyakarta. Which traditional jamu would you recommend for a first-time visitor?',
+    en: 'I am a tourist visiting Yogyakarta. Which traditional jamu would you recommend for a first-time visitor?',
   },
 };
 
@@ -176,11 +152,14 @@ const state = {
   branchKey: 'jogja',
   tableNo: '',
   menuData: null,
-  cart: {}, // key: `${itemId}__${variant}`, value: { id, variant, qty, price }
-  selectedVariant: {}, // per item id: 'Hangat' | 'Es'
+  cart: {},
+  selectedVariant: {},
   sessionId: '',
   chatHistory: [],
 };
+
+let aiCardTemplate = null;
+let aiCardWrapper = null;
 
 function getOrCreateSessionId() {
   try {
@@ -196,7 +175,6 @@ function getOrCreateSessionId() {
 
 function detectInitialSettings() {
   const params = new URLSearchParams(window.location.search);
-  // Jamu Ginggang has one location only: Yogyakarta.
   state.branchKey = 'jogja';
 
   const meja = params.get('meja');
@@ -207,6 +185,7 @@ function detectInitialSettings() {
   try {
     savedLang = localStorage.getItem('jg_lang') || '';
   } catch {}
+
   const browserLang = (navigator.language || 'id').toLowerCase();
 
   if (['id', 'en'].includes(paramLang)) {
@@ -270,6 +249,7 @@ function setLang(lang) {
   if (!['id', 'en'].includes(lang)) return;
   state.lang = lang;
   document.documentElement.lang = lang;
+
   try {
     localStorage.setItem('jg_lang', lang);
   } catch {}
@@ -277,6 +257,7 @@ function setLang(lang) {
   ['id', 'en'].forEach((code) => {
     const btn = document.getElementById('lang-' + code);
     if (!btn) return;
+
     btn.className =
       code === lang
         ? 'min-h-[44px] px-4 rounded-full bg-espresso-dark text-on-espresso-dark font-label text-label-md transition-colors'
@@ -306,11 +287,14 @@ function selectVariant(itemId, variant) {
 function addToCart(itemId, variantOverride) {
   const item = getItemById(itemId);
   if (!item || item.available === false) return;
+
   const variant = variantOverride || getSelectedVariant(itemId);
   const key = itemId + '__' + variant;
+
   if (!state.cart[key]) {
     state.cart[key] = { id: itemId, variant, qty: 0, price: Number(item.price || 0) };
   }
+
   state.cart[key].qty += 1;
   renderBestSeller();
   renderMenuList();
@@ -320,10 +304,10 @@ function addToCart(itemId, variantOverride) {
 function changeCartQty(itemId, variant, delta) {
   const key = itemId + '__' + variant;
   if (!state.cart[key]) return;
+
   state.cart[key].qty += delta;
-  if (state.cart[key].qty <= 0) {
-    delete state.cart[key];
-  }
+  if (state.cart[key].qty <= 0) delete state.cart[key];
+
   renderBestSeller();
   renderMenuList();
   updateOrderBar();
@@ -339,6 +323,8 @@ function clearCart() {
 function updateOrderBar() {
   const bar = document.getElementById('sticky-order-bar');
   const floatingWa = document.getElementById('floating-wa-btn');
+  if (!bar) return;
+
   const entries = Object.values(state.cart);
   const totalQty = entries.reduce((sum, entry) => sum + entry.qty, 0);
   const totalPrice = entries.reduce((sum, entry) => sum + entry.qty * entry.price, 0);
@@ -360,10 +346,15 @@ function updateOrderBar() {
 
   const branch = getBranch();
   const branchName = localizeField(branch.name, branch.id);
-  const locationLabel = state.tableNo ? `${t('tableLabel')} ${state.tableNo} (${branchName})` : branchName;
+  const locationLabel = state.tableNo
+    ? `${t('tableLabel')} ${state.tableNo} (${branchName})`
+    : branchName;
 
-  document.getElementById('order-summary-text').textContent = `${totalQty} ${t('itemUnit')} • ${formatRupiah(totalPrice)}`;
-  document.getElementById('order-detail-text').textContent = `${locationLabel} • ${t('readyToKitchen')}`;
+  const summary = document.getElementById('order-summary-text');
+  const detail = document.getElementById('order-detail-text');
+
+  if (summary) summary.textContent = `${totalQty} ${t('itemUnit')} • ${formatRupiah(totalPrice)}`;
+  if (detail) detail.textContent = `${locationLabel} • ${t('readyToKitchen')}`;
 
   const itemLines = entries.map((entry) => {
     const item = getItemById(entry.id);
@@ -382,7 +373,8 @@ function updateOrderBar() {
     `Total: ${formatRupiah(totalPrice)}`,
   ].join('\n');
 
-  document.getElementById('order-wa-link').href = buildWaLink(waMessage);
+  const waLink = document.getElementById('order-wa-link');
+  if (waLink) waLink.href = buildWaLink(waMessage);
 }
 
 function renderVariantAndCartControls(item) {
@@ -399,6 +391,7 @@ function renderVariantAndCartControls(item) {
   }
 
   const warmActive = currentVariant === 'Hangat';
+
   const variantPills = `
     <div class="inline-flex items-center rounded-full bg-surface-container p-1 border border-outline-variant shrink-0" role="group" aria-label="Pilih suhu">
       <button type="button" onclick="selectVariant('${escapeHtml(item.id)}', 'Hangat')" class="min-h-[40px] px-3.5 rounded-full font-label text-label-md transition-colors ${warmActive ? 'bg-espresso-dark text-on-espresso-dark' : 'text-on-surface'}">
@@ -431,6 +424,7 @@ function renderVariantAndCartControls(item) {
 function renderIngredients(ingredients) {
   const list = Array.isArray(ingredients) ? ingredients : localizeField(ingredients, []);
   if (!Array.isArray(list)) return '';
+
   return list
     .map(
       (ing) =>
@@ -489,7 +483,6 @@ function renderMenuList() {
       const caution = localizeField(item.caution);
       const fallbackSvg = 'images/' + item.id.replace('-', '_') + '.svg';
       const photoRightOnDesktop = idx % 2 === 1;
-
       const divider = idx > 0 ? '<div class="border-t border-outline-variant"></div>' : '';
 
       return `
@@ -518,12 +511,16 @@ function renderHeaderAndFooter() {
   const branch = getBranch();
   const branchName = localizeField(branch.name, branch.id);
   const badge = document.getElementById('table-badge');
+
   if (badge) {
-    badge.textContent = state.tableNo ? `${t('tableLabel')} ${state.tableNo} • ${branchName}` : branchName;
+    badge.textContent = state.tableNo
+      ? `${t('tableLabel')} ${state.tableNo} • ${branchName}`
+      : branchName;
   }
 
   const brand = (state.menuData && state.menuData.brand) || {};
   const storyBody = document.getElementById('story-body');
+
   if (storyBody) {
     const fullStory = localizeField(brand.story);
     storyBody.textContent = fullStory.split(/\n\s*\n/)[0] || fullStory;
@@ -538,15 +535,14 @@ function renderHeaderAndFooter() {
   const ig = document.getElementById('footer-ig');
   if (ig) ig.textContent = brand.instagram ? 'Instagram: ' + brand.instagram : '';
 
-
-
   const baseWaText = state.tableNo
     ? `Halo Jamu Ginggang (${branchName}), saya di Meja ${state.tableNo}`
     : `Halo Jamu Ginggang (${branchName}), saya ingin bertanya/memesan jamu`;
-  const waHref = buildWaLink(baseWaText);
 
+  const waHref = buildWaLink(baseWaText);
   const footerWaBtn = document.getElementById('footer-wa-btn');
   if (footerWaBtn) footerWaBtn.href = waHref;
+
   const floatingWaBtn = document.getElementById('floating-wa-btn');
   if (floatingWaBtn) floatingWaBtn.href = waHref;
 }
@@ -556,6 +552,7 @@ function renderStaticTexts() {
     const key = el.getAttribute('data-i18n');
     if (key) el.textContent = t(key);
   });
+
   const chatInput = document.getElementById('chat-input');
   if (chatInput) chatInput.placeholder = t('chatPlaceholder');
 }
@@ -568,82 +565,158 @@ function renderAll() {
   updateOrderBar();
 }
 
-function showAiReply({ replyText, itemId, variant, note }) {
-  const box = document.getElementById('ai-reply-box');
-  const textEl = document.getElementById('ai-reply-text');
-  const noteEl = document.getElementById('ai-reply-note');
-  const card = document.getElementById('ai-rec-card');
+/* Pastikan produk yang ditampilkan AI memang layak direkomendasikan dari data menu. */
+function isEligibleAiItem(item) {
+  if (!item || item.available === false) return false;
+  if (item.dataStatus === 'perlu_konfirmasi') return false;
 
-  box.classList.remove('hidden');
-  textEl.textContent = replyText;
+  const profile = item.recommendationProfile;
+  return Boolean(profile && profile.eligible === true);
+}
 
-  if (note) {
-    noteEl.textContent = note;
-    noteEl.classList.remove('hidden');
-  } else {
-    noteEl.classList.add('hidden');
-  }
+function getAiCardWrapper(card) {
+  if (aiCardWrapper && aiCardWrapper.isConnected) return aiCardWrapper;
 
-  const item = itemId ? getItemById(itemId) : null;
-  if (item) {
-    const name = localizeField(item.name);
-    const chosenVariant = variant || 'Hangat';
-    const fallbackSvg = 'images/' + item.id.replace('-', '_') + '.svg';
-    const imgEl = document.getElementById('ai-rec-img');
-    imgEl.src = item.image;
+  aiCardTemplate = card.cloneNode(true);
+  aiCardWrapper = document.createElement('div');
+  aiCardWrapper.className = 'flex flex-col gap-4';
+  aiCardWrapper.id = 'ai-rec-cards-wrapper';
+
+  card.parentNode.insertBefore(aiCardWrapper, card);
+  aiCardWrapper.appendChild(card);
+
+  return aiCardWrapper;
+}
+
+function fillAiCard(card, item, variant, index) {
+  const imgEl = card.querySelector('#ai-rec-img');
+  const nameEl = card.querySelector('#ai-rec-name');
+  const priceEl = card.querySelector('#ai-rec-price');
+  const addBtn = card.querySelector('#ai-rec-add');
+  const waBtn = card.querySelector('#ai-rec-wa');
+
+  const name = localizeField(item.name);
+  const chosenVariant = variant || 'Hangat';
+  const fallbackSvg = 'images/' + item.id.replace('-', '_') + '.svg';
+
+  if (imgEl) {
+    imgEl.src = item.image || fallbackSvg;
     imgEl.onerror = function () {
       this.onerror = null;
       this.src = fallbackSvg;
     };
     imgEl.alt = name;
+  }
 
-    document.getElementById('ai-rec-name').textContent = `${name} (${chosenVariant === 'Es' ? t('iced') : t('warm')})`;
-    document.getElementById('ai-rec-price').textContent = formatRupiah(item.price);
+  if (nameEl) {
+    nameEl.textContent = `${name} (${chosenVariant === 'Es' ? t('iced') : t('warm')})`;
+  }
 
-    const addBtn = document.getElementById('ai-rec-add');
+  if (priceEl) priceEl.textContent = formatRupiah(item.price);
+
+  if (addBtn) {
     addBtn.textContent = t('addSuccess');
     addBtn.onclick = function () {
       addToCart(item.id, chosenVariant);
     };
+  }
 
-    const branch = getBranch();
-    const branchName = localizeField(branch.name, branch.id);
-    const waText = state.tableNo
-      ? `Halo Jamu Ginggang (${branchName}), Meja ${state.tableNo} mau pesan 1x ${item.name.id} (${chosenVariant})`
-      : `Halo Jamu Ginggang (${branchName}), mau pesan 1x ${item.name.id} (${chosenVariant})`;
-    document.getElementById('ai-rec-wa').href = buildWaLink(waText);
+  const branch = getBranch();
+  const branchName = localizeField(branch.name, branch.id);
+  const waText = state.tableNo
+    ? `Halo Jamu Ginggang (${branchName}), Meja ${state.tableNo} mau pesan 1x ${item.name.id} (${chosenVariant})`
+    : `Halo Jamu Ginggang (${branchName}), mau pesan 1x ${item.name.id} (${chosenVariant})`;
 
-    card.classList.remove('hidden');
-  } else {
-    card.classList.add('hidden');
+  if (waBtn) waBtn.href = buildWaLink(waText);
+
+  card.classList.remove('hidden');
+
+  /* Hindari ID HTML ganda pada kartu rekomendasi kedua dan seterusnya. */
+  if (index > 0) {
+    card.removeAttribute('id');
+    card.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
   }
 }
 
+function showAiReply({ replyText, itemId, itemIds, variant, note }) {
+  const box = document.getElementById('ai-reply-box');
+  const textEl = document.getElementById('ai-reply-text');
+  const noteEl = document.getElementById('ai-reply-note');
+  const originalCard = document.getElementById('ai-rec-card');
+
+  if (box) box.classList.remove('hidden');
+  if (textEl) textEl.textContent = replyText || '';
+
+  if (noteEl) {
+    if (note) {
+      noteEl.textContent = note;
+      noteEl.classList.remove('hidden');
+    } else {
+      noteEl.textContent = '';
+      noteEl.classList.add('hidden');
+    }
+  }
+
+  if (!originalCard) return;
+
+  const wrapper = getAiCardWrapper(originalCard);
+
+  /* Hapus kartu rekomendasi tambahan dari jawaban sebelumnya. */
+  Array.from(wrapper.children).slice(1).forEach((child) => child.remove());
+
+  const requestedIds = Array.isArray(itemIds)
+    ? itemIds
+    : itemId
+      ? [itemId]
+      : [];
+
+  const uniqueIds = [...new Set(requestedIds)].slice(0, 2);
+  const eligibleItems = uniqueIds
+    .map((id) => getItemById(id))
+    .filter(isEligibleAiItem);
+
+  if (!eligibleItems.length) {
+    originalCard.classList.add('hidden');
+    return;
+  }
+
+  eligibleItems.forEach((item, index) => {
+    const card = index === 0
+      ? originalCard
+      : aiCardTemplate.cloneNode(true);
+
+    if (index > 0) {
+      wrapper.appendChild(card);
+    }
+
+    fillAiCard(card, item, variant || 'Hangat', index);
+  });
+}
+
+/* Tombol keluhan cepat sekarang melewati backend AI, bukan rekomendasi hardcode. */
 function askQuick(topicKey) {
   if (topicKey === 'tourist' && state.lang === 'id') {
     setLang('en');
   }
-  const rec = QUICK_RECOMMENDATIONS[topicKey] || QUICK_RECOMMENDATIONS.pegal;
-  const replyText = rec.reply[state.lang] || rec.reply.id;
-  const item = getItemById(rec.itemId);
-  const caution = item ? localizeField(item.caution) : '';
-  showAiReply({
-    replyText,
-    itemId: rec.itemId,
-    variant: rec.variant,
-    note: caution ? t('cautionPrefix') + caution : '',
-  });
+
+  const prompt = QUICK_PROMPTS[topicKey] || QUICK_PROMPTS.pegal;
+  const message = prompt[state.lang] || prompt.id;
+
+  handleChatSubmit(null, message);
 }
 
 function localFallbackReply(message) {
-  const q = message.toLowerCase();
+  const q = String(message || '').toLowerCase();
+
   const noMatch = {
     replyText: state.lang === 'en'
       ? 'Mbok does not have enough verified product information to recommend a specific jamu for that concern. I can help explain the menu, but please seek medical advice if symptoms are severe or persistent.'
       : 'Mbok belum punya informasi produk yang cukup terverifikasi untuk merekomendasikan jamu khusus bagi keluhan itu. Mbok bisa bantu jelaskan menu, tetapi keluhan berat atau menetap sebaiknya diperiksa tenaga kesehatan.',
     itemId: null,
     variant: 'Hangat',
-    note: state.lang === 'en' ? 'Traditional drinks are not a substitute for medical care.' : 'Jamu tradisional bukan pengganti pemeriksaan atau pengobatan medis.',
+    note: state.lang === 'en'
+      ? 'Traditional drinks are not a substitute for medical care.'
+      : 'Jamu tradisional bukan pengganti pemeriksaan atau pengobatan medis.',
   };
 
   if (/hamil|pregnant|menyusui|breastfeed|diabetes|kencing manis|gula darah|hipertensi|darah tinggi|obat dokter|obat rutin/.test(q)) {
@@ -654,25 +727,53 @@ function localFallbackReply(message) {
         : 'Untuk kehamilan, menyusui, diabetes, tekanan darah tinggi, atau penggunaan obat rutin, sebaiknya konsultasi dengan dokter atau apoteker sebelum mengonsumsi produk herbal.',
     };
   }
+
   if (/sesak|sulit bernapas|nyeri dada|pingsan|kejang|sakit kepala mendadak|demam tinggi|darah saat batuk/.test(q)) {
-    return { ...noMatch, replyText: 'Keluhan yang Anda sebutkan perlu segera diperiksa tenaga kesehatan. Jangan mengandalkan jamu untuk menangani kondisi tersebut.' };
+    return {
+      ...noMatch,
+      replyText: 'Keluhan yang Anda sebutkan perlu segera diperiksa tenaga kesehatan. Jangan mengandalkan jamu untuk menangani kondisi tersebut.',
+    };
   }
+
   if (/pusing|sakit kepala|headache|dizzy|migraine/.test(q)) {
-    return { ...noMatch, replyText: 'Untuk pusing atau sakit kepala, Mbok belum bisa menentukan jamu yang tepat karena penyebabnya beragam. Coba istirahat dan cukup minum; bila mendadak sangat berat, disertai gangguan penglihatan, lemah sebelah, muntah hebat, atau tidak membaik, segera periksa.' };
+    return {
+      ...noMatch,
+      replyText: 'Untuk pusing atau sakit kepala, Mbok belum bisa menentukan jamu yang tepat karena penyebabnya beragam. Coba istirahat dan cukup minum; bila mendadak sangat berat, disertai gangguan penglihatan, lemah sebelah, muntah hebat, atau tidak membaik, segera periksa.',
+    };
   }
+
   if (/batuk|cough/.test(q)) {
-    if (/sesak|darah|nyeri dada|demam tinggi/.test(q)) return { ...noMatch, replyText: 'Batuk disertai sesak, darah, nyeri dada, atau demam tinggi perlu segera diperiksa tenaga kesehatan. Jangan mengandalkan jamu untuk menanganinya.' };
-    return { replyText: 'Beras Kencur mengandung kencur yang dikenal dalam penggunaan tradisional untuk keluhan batuk ringan. Ini hanya minuman tradisional pendamping, bukan obat batuk atau pengganti pemeriksaan.', itemId: 'beras-kencur', variant: 'Hangat', note: 'Jika batuk menetap, memburuk, atau disertai tanda bahaya, periksa ke tenaga kesehatan.' };
+    if (/sesak|darah|nyeri dada|demam tinggi/.test(q)) {
+      return {
+        ...noMatch,
+        replyText: 'Batuk disertai sesak, darah, nyeri dada, atau demam tinggi perlu segera diperiksa tenaga kesehatan. Jangan mengandalkan jamu untuk menanganinya.',
+      };
+    }
+
+    return {
+      replyText: 'Beras Kencur dikenal dalam penggunaan tradisional untuk keluhan batuk ringan. Ini hanya minuman tradisional pendamping, bukan obat batuk atau pengganti pemeriksaan.',
+      itemId: 'beras-kencur',
+      variant: 'Hangat',
+      note: 'Jika batuk menetap, memburuk, atau disertai tanda bahaya, periksa ke tenaga kesehatan.',
+    };
   }
-  if (/nyeri haid berat|haid parah|kram haid berat/.test(q)) return { ...noMatch, replyText: 'Nyeri haid yang berat sebaiknya diperiksa tenaga kesehatan. Jamu bukan pengganti pemeriksaan atau obat yang diperlukan.' };
+
+  if (/nyeri haid berat|haid parah|kram haid berat/.test(q)) {
+    return {
+      ...noMatch,
+      replyText: 'Nyeri haid yang berat sebaiknya diperiksa tenaga kesehatan. Jamu bukan pengganti pemeriksaan atau obat yang diperlukan.',
+    };
+  }
+
   if (/nyeri haid|kram haid|menstruasi|period cramps|menstrual pain/.test(q)) {
     return {
-      replyText: 'Untuk keluhan ringan saat menstruasi, Kunyit Asam dikenal sebagai minuman tradisional yang menyegarkan. Minuman ini bukan obat pereda nyeri; jika nyeri berat atau berulang, periksakan diri ya.',
+      replyText: 'Kunyit Asam dikenal sebagai minuman tradisional yang menyegarkan. Minuman ini bukan obat pereda nyeri; jika nyeri berat atau berulang, periksakan diri ya.',
       itemId: 'kunyit-asam',
       variant: 'Es',
       note: 'Mengandung gula aren; komposisi dan kecocokan perlu diperhatikan.',
     };
   }
+
   if (/pegal|pegal linu|otot tegang|capek|cape|lelah|kecapekan|tired|fatigue|body ache|stiff|酸痛/.test(q)) {
     return {
       replyText: 'Beras Kencur secara tradisional dikonsumsi setelah beraktivitas. Ini minuman tradisional, bukan pengobatan untuk nyeri otot.',
@@ -681,12 +782,21 @@ function localFallbackReply(message) {
       note: 'Mengandung gula aren.',
     };
   }
+
   if (/masuk angin|angin|kembung|mual|cold|bloat|chill|受凉|腹胀/.test(q)) {
-    return { ...noMatch, replyText: 'Untuk kembung, mual, atau masuk angin, Mbok perlu tahu gejala yang paling terasa. Belum ada produk dengan informasi yang cukup untuk Mbok rekomendasikan secara khusus. Apakah Anda juga merasa mual, perut begah, atau badan terasa dingin?' };
+    return {
+      ...noMatch,
+      replyText: 'Untuk kembung, mual, atau masuk angin, Mbok perlu tahu gejala yang paling terasa. Belum ada produk dengan informasi yang cukup untuk Mbok rekomendasikan secara khusus. Apakah Anda juga merasa mual, perut begah, atau badan terasa dingin?',
+    };
   }
+
   if (/tenggorokan|throat|sore throat/.test(q)) {
-    return { ...noMatch, replyText: 'Untuk sakit tenggorokan, Mbok belum menemukan produk dalam menu yang komposisi dan kecocokannya cukup terverifikasi untuk direkomendasikan khusus. Minuman hangat dan cukup cairan dapat membantu kenyamanan; bila sulit menelan atau bernapas, demam tinggi, atau keluhan menetap, periksa ke tenaga kesehatan.' };
+    return {
+      ...noMatch,
+      replyText: 'Untuk sakit tenggorokan, Mbok belum menemukan produk dalam menu yang komposisi dan kecocokannya cukup terverifikasi untuk direkomendasikan khusus. Minuman hangat dan cukup cairan dapat membantu kenyamanan; bila sulit menelan atau bernapas, demam tinggi, atau keluhan menetap, periksa ke tenaga kesehatan.',
+    };
   }
+
   if (/nafsu makan|appetite/.test(q)) {
     return {
       replyText: 'Temulawak secara tradisional digunakan sebagai minuman herbal untuk membantu menjaga selera makan. Jika keluhan menetap, sebaiknya periksa ke tenaga kesehatan.',
@@ -694,22 +804,41 @@ function localFallbackReply(message) {
       variant: 'Hangat',
     };
   }
+
   if (/kurang enak badan|badan tidak enak|tidak enak badan|meriang|lemas|unwell|not feeling well/.test(q)) {
-    return { ...noMatch, replyText: 'Waduh, semoga lekas membaik ya. Boleh ceritakan keluhan yang paling terasa—misalnya pusing, batuk, tenggorokan tidak nyaman, pegal, mual, atau keluhan lain? Mbok bantu cek pilihan menu yang informasinya sesuai.' };
+    return {
+      ...noMatch,
+      replyText: 'Waduh, semoga lekas membaik ya. Boleh ceritakan keluhan yang paling terasa—misalnya pusing, batuk, tenggorokan tidak nyaman, pegal, mual, atau keluhan lain? Mbok bantu cek pilihan menu yang informasinya sesuai.',
+    };
   }
+
   return noMatch;
 }
 
-async function handleChatSubmit(event) {
-  event.preventDefault();
+/* Mendukung pesan dari input biasa, tombol cepat, dan input suara. */
+async function handleChatSubmit(event, messageOverride) {
+  if (event && typeof event.preventDefault === 'function') {
+    event.preventDefault();
+  }
+
   const input = document.getElementById('chat-input');
   const sendBtn = document.getElementById('send-btn');
-  const message = input.value.trim();
+
+  const message = String(
+    messageOverride !== undefined
+      ? messageOverride
+      : input ? input.value : ''
+  ).trim();
+
   if (!message) return;
 
-  input.value = '';
-  sendBtn.disabled = true;
-  showAiReply({ replyText: t('loadingAi'), itemId: null });
+  if (input) input.value = '';
+  if (sendBtn) sendBtn.disabled = true;
+
+  showAiReply({
+    replyText: t('loadingAi'),
+    itemIds: [],
+  });
 
   try {
     const res = await fetch('/api/chat', {
@@ -726,56 +855,73 @@ async function handleChatSubmit(event) {
     });
 
     if (!res.ok) throw new Error('API unavailable');
+
     const data = await res.json();
     if (!data || !data.reply) throw new Error('Invalid AI payload');
 
     state.chatHistory.push({ role: 'user', text: message });
     state.chatHistory.push({ role: 'assistant', text: data.reply });
+    state.chatHistory = state.chatHistory.slice(-8);
+
+    const recommendedIds = Array.isArray(data.recommendedItemIds)
+      ? data.recommendedItemIds
+      : data.recommendedItemId
+        ? [data.recommendedItemId]
+        : [];
 
     showAiReply({
       replyText: data.reply,
-      itemId: data.recommendedItemId || null,
+      itemIds: recommendedIds,
       variant: data.recommendedVariant || 'Hangat',
       note: data.cautionNote || '',
     });
   } catch {
-    const fb = localFallbackReply(message);
-    showAiReply(fb);
+    const fallback = localFallbackReply(message);
+
+    showAiReply({
+      ...fallback,
+      itemIds: fallback.itemId ? [fallback.itemId] : [],
+    });
   } finally {
-    sendBtn.disabled = false;
+    if (sendBtn) sendBtn.disabled = false;
   }
 }
 
 function toggleVoiceInput() {
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
   if (!SpeechRecognition) {
-    showAiReply({ replyText: t('voiceUnsupported'), itemId: null });
+    showAiReply({
+      replyText: t('voiceUnsupported'),
+      itemIds: [],
+    });
     return;
   }
 
   const micBtn = document.getElementById('mic-btn');
   const input = document.getElementById('chat-input');
   const recognition = new SpeechRecognition();
+
   recognition.lang = state.lang === 'en' ? 'en-US' : state.lang === 'zh' ? 'zh-CN' : 'id-ID';
   recognition.interimResults = false;
   recognition.maxAlternatives = 1;
 
-  micBtn.classList.add('bg-primary', 'text-on-primary');
-  input.placeholder = t('listeningVoice');
+  if (micBtn) micBtn.classList.add('bg-primary', 'text-on-primary');
+  if (input) input.placeholder = t('listeningVoice');
 
   recognition.onresult = function (event) {
     const transcript = event.results[0][0].transcript;
-    input.value = transcript;
-    handleChatSubmit(new Event('submit'));
+    if (input) input.value = transcript;
+    handleChatSubmit(null, transcript);
   };
 
   recognition.onerror = function () {
-    input.placeholder = t('chatPlaceholder');
+    if (input) input.placeholder = t('chatPlaceholder');
   };
 
   recognition.onend = function () {
-    micBtn.classList.remove('bg-primary', 'text-on-primary');
-    input.placeholder = t('chatPlaceholder');
+    if (micBtn) micBtn.classList.remove('bg-primary', 'text-on-primary');
+    if (input) input.placeholder = t('chatPlaceholder');
   };
 
   recognition.start();
