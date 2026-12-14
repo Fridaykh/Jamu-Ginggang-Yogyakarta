@@ -131,7 +131,7 @@ const UI_TEXT = {
 const QUICK_PROMPTS = {
   pegal: {
     id: 'Badan saya pegal dan capek setelah beraktivitas. Tolong rekomendasikan pilihan jamu dari menu.',
-    en: 'My body feels sore and tired after activities. Please recommend a traditional drink from the menu.',
+    en: 'I have body aches and sore muscles after activities. Please recommend a traditional drink from the menu.',
   },
 
   masukAngin: {
@@ -734,7 +734,17 @@ function getRecommendationIntent(message) {
     return 'masuk-angin';
   }
 
-  if (/pegal linu|pegal|otot tegang|body ache|muscle ache|sore muscles|stiff muscles/.test(q)) {
+  /* Nyeri haid harus diperiksa sebelum aturan nyeri tubuh umum. */
+  if (
+    /nyeri haid|sakit haid|kram haid|kram menstruasi|menstruasi|dismenore|menstrual cramps?|period cramps?|period pain|menstrual pain|dysmenorrhea/.test(q)
+  ) {
+    return 'menstrual-pain';
+  }
+
+  /* Body Aches bahasa Inggris dan Pegal Linu bahasa Indonesia. */
+  if (
+    /pegal linu|pegal|otot tegang|body aches?|muscle aches?|muscle pain|body pain|sore muscles|stiff muscles|body feels sore|feel sore|feeling sore/.test(q)
+  ) {
     return 'pegal';
   }
 
@@ -788,6 +798,7 @@ function getFallbackRecommendationIds(message) {
     throat: ['wedang-jahe'],
     'masuk-angin': ['cabe-puyang'],
     'bloating-chills': ['wedang-jahe'],
+    'menstrual-pain': ['kunyit-asam'],
     pegal: ['cabe-puyang'],
     appetite: ['temulawak'],
     sleep: ['beras-kencur-komplit'],
@@ -1063,6 +1074,20 @@ function localFallbackReply(message) {
       note: state.lang === 'en'
         ? 'Seek medical advice if symptoms are severe, persistent, or accompanied by high fever or vomiting.'
         : 'Jika keluhan berat, menetap, atau disertai demam tinggi maupun muntah, periksa ke tenaga kesehatan.',
+    };
+  }
+
+  /* Rekomendasi khusus nyeri haid. */
+  if (intent === 'menstrual-pain') {
+    return {
+      replyText: state.lang === 'en'
+        ? 'For a traditional drink option, Mbok suggests Kunyit Asam (iced). It is a traditional beverage, not a proven treatment for menstrual cramps or menstrual pain.'
+        : 'Untuk pilihan minuman tradisional, Mbok menyarankan Kunyit Asam (Es). Ini merupakan minuman tradisional, bukan pengobatan yang terbukti untuk nyeri haid.',
+      itemIds: ['kunyit-asam'],
+      variant: 'Es',
+      note: state.lang === 'en'
+        ? 'If menstrual pain is severe, unusual, or persistent, consult a healthcare professional.'
+        : 'Jika nyeri haid terasa berat, tidak biasa, atau menetap, konsultasikan dengan tenaga kesehatan.',
     };
   }
 
