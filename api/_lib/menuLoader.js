@@ -1,3 +1,4 @@
+
 const fs = require('fs');
 const path = require('path');
 
@@ -50,23 +51,29 @@ function parseCsvRows(csvText) {
       cell += ch;
     }
   }
+
   if (cell.length > 0 || row.length > 0) {
     row.push(cell.trim());
     rows.push(row);
   }
+
   return rows;
 }
 
 function parseBool(val, fallback) {
   if (val === undefined || val === null || val === '') return fallback;
+
   const s = String(val).trim().toLowerCase();
+
   if (['true', '1', 'ya', 'yes', 'ada'].includes(s)) return true;
   if (['false', '0', 'tidak', 'no', 'habis'].includes(s)) return false;
+
   return fallback;
 }
 
 function splitPipeList(val) {
   if (!val) return null;
+
   return String(val)
     .split('|')
     .map((s) => s.trim())
@@ -75,6 +82,7 @@ function splitPipeList(val) {
 
 function mergeSheetCsv(baseMenu, csvText) {
   const rows = parseCsvRows(csvText);
+
   if (rows.length < 2) return baseMenu;
 
   const headers = rows[0].map((h) => h.toLowerCase().trim());
@@ -83,9 +91,11 @@ function mergeSheetCsv(baseMenu, csvText) {
 
   for (let r = 1; r < rows.length; r++) {
     const cols = rows[r];
+
     if (!cols || cols.every((c) => !c)) continue;
 
     const record = {};
+
     headers.forEach((h, idx) => {
       record[h] = cols[idx] !== undefined ? cols[idx] : '';
     });
@@ -95,7 +105,7 @@ function mergeSheetCsv(baseMenu, csvText) {
 
     const existing = byId.get(id) || {
       id,
-      name: { id: id, en: id, zh: id },
+      name: { id, en: id, zh: id },
       price: 12000,
       isBestSeller: false,
       available: true,
@@ -116,69 +126,146 @@ function mergeSheetCsv(baseMenu, csvText) {
       priceStatus: 'estimasi_proyek_perlu_konfirmasi',
     };
 
-    const parsedPrice = Number(String(record.price || '').replace(/[^0-9]/g, ''));
+    const parsedPrice = Number(
+      String(record.price || '').replace(/[^0-9]/g, '')
+    );
+
+    const eligible = parseBool(
+      record.recommendation_eligible || record.ai_eligible,
+      existing.recommendationProfile
+        ? existing.recommendationProfile.eligible
+        : false
+    );
+
+    const symptoms =
+      splitPipeList(record.symptom_tags || record.ai_symptoms) ||
+      (existing.recommendationProfile
+        ? existing.recommendationProfile.symptoms
+        : []);
+
+    const traditionalUse =
+      record.traditional_use ||
+      record.traditional_use_id ||
+      (existing.recommendationProfile
+        ? existing.recommendationProfile.traditionalUse
+        : '');
+
+    const evidenceNote =
+      record.evidence_note ||
+      record.ai_note_id ||
+      (existing.recommendationProfile
+        ? existing.recommendationProfile.note
+        : '');
+
+    // Jika status tidak dicantumkan di Sheet, gunakan status data Sheet.
+    // Produk yang secara eksplisit diaktifkan untuk rekomendasi AI
+    // tidak otomatis tertahan oleh status default produk baru.
+    const dataStatus = record.data_status
+      ? record.data_status
+      : eligible
+        ? 'data_sheet_terisi'
+        : existing.dataStatus || 'perlu_konfirmasi';
 
     nextItems.push({
       ...existing,
+
       name: {
         id: record.name_id || existing.name.id,
         en: record.name_en || existing.name.en,
         zh: record.name_zh || existing.name.zh,
       },
+
       price: parsedPrice > 0 ? parsedPrice : existing.price,
+
       available: parseBool(record.available, existing.available),
-      isBestSeller: parseBool(record.is_best_seller, existing.isBestSeller),
+
+      isBestSeller: parseBool(
+        record.is_best_seller,
+        existing.isBestSeller
+      ),
+
       image: record.image || existing.image,
+
       ingredients: {
-        id: splitPipeList(record.ingredients_id) || existing.ingredients.id,
-        en: splitPipeList(record.ingredients_en) || existing.ingredients.en,
-        zh: splitPipeList(record.ingredients_zh) || existing.ingredients.zh,
+        id:
+          splitPipeList(record.ingredients_id) ||
+          existing.ingredients.id,
+        en:
+          splitPipeList(record.ingredients_en) ||
+          existing.ingredients.en,
+        zh:
+          splitPipeList(record.ingredients_zh) ||
+          existing.ingredients.zh,
       },
+
       benefit: {
         id: record.benefit_id || existing.benefit.id,
         en: record.benefit_en || existing.benefit.en,
         zh: record.benefit_zh || existing.benefit.zh,
       },
+
       caution: {
-        id: record.caution_id !== undefined && record.caution_id !== '' ? record.caution_id : existing.caution.id,
-        en: record.caution_en !== undefined && record.caution_en !== '' ? record.caution_en : existing.caution.en,
-        zh: record.caution_zh !== undefined && record.caution_zh !== '' ? record.caution_zh : existing.caution.zh,
+        id:
+          record.caution_id !== undefined && record.caution_id !== ''
+            ? record.caution_id
+            : existing.caution.id,
+        en:
+          record.caution_en !== undefined && record.caution_en !== ''
+            ? record.caution_en
+            : existing.caution.en,
+        zh:
+          record.caution_zh !== undefined && record.caution_zh !== ''
+            ? record.caution_zh
+            : existing.caution.zh,
       },
+
       tags: splitPipeList(record.tags) || existing.tags || [],
-recommendationProfile: {
-  eligible: parseBool(
-    record.recommendation_eligible || record.ai_eligible,
-    existing.recommendationProfile ? existing.recommendationProfile.eligible : false
-  ),
-  symptoms: splitPipeList(record.symptom_tags || record.ai_symptoms) ||
-    (existing.recommendationProfile ? existing.recommendationProfile.symptoms : []),
-  traditionalUse: record.traditional_use || record.traditional_use_id ||
-    (existing.recommendationProfile ? existing.recommendationProfile.traditionalUse : ''),
-  note: record.evidence_note || record.ai_note_id ||
-    (existing.recommendationProfile ? existing.recommendationProfile.note : ''),
-},
-dataStatus: record.data_status || existing.dataStatus || 'perlu_konfirmasi',
-form: record.form || existing.form || 'Minuman',
-priceStatus: record.price_status || existing.priceStatus || 'estimasi_proyek_perlu_konfirmasi',
+
+      recommendationProfile: {
+        eligible,
+        symptoms,
+        traditionalUse,
+        note: evidenceNote,
+      },
+
+      dataStatus,
+
+      form: record.form || existing.form || 'Minuman',
+
+      priceStatus:
+        record.price_status ||
+        existing.priceStatus ||
+        'estimasi_proyek_perlu_konfirmasi',
+
+      sourceUrl: record.source_url || existing.sourceUrl || '',
     });
   }
 
-  return nextItems.length > 0 ? { ...baseMenu, items: nextItems } : baseMenu;
+  return nextItems.length > 0
+    ? { ...baseMenu, items: nextItems }
+    : baseMenu;
 }
 
 async function loadMenu() {
   const now = Date.now();
+
   if (cachedMenu && now - cacheTimestamp < CACHE_TTL_MS) {
     return cachedMenu;
   }
 
   const baseMenu = readLocalMenu();
 
-  // Allow overriding branch WhatsApp/address via Vercel env vars without editing code
-  if (process.env.WA_JOGJA) baseMenu.branches.jogja.whatsapp = process.env.WA_JOGJA;
-  if (process.env.ADDR_JOGJA) baseMenu.branches.jogja.address = process.env.ADDR_JOGJA;
+  // Pengaturan cabang melalui environment variables Vercel.
+  if (process.env.WA_JOGJA) {
+    baseMenu.branches.jogja.whatsapp = process.env.WA_JOGJA;
+  }
+
+  if (process.env.ADDR_JOGJA) {
+    baseMenu.branches.jogja.address = process.env.ADDR_JOGJA;
+  }
 
   const sheetUrl = process.env.MENU_SHEET_CSV_URL;
+
   if (!sheetUrl) {
     cachedMenu = baseMenu;
     cacheTimestamp = now;
@@ -186,15 +273,28 @@ async function loadMenu() {
   }
 
   try {
-    const res = await fetch(sheetUrl, { signal: AbortSignal.timeout(4000) });
-    if (!res.ok) throw new Error('Sheet HTTP ' + res.status);
+    const res = await fetch(sheetUrl, {
+      signal: AbortSignal.timeout(4000),
+    });
+
+    if (!res.ok) {
+      throw new Error('Sheet HTTP ' + res.status);
+    }
+
     const csv = await res.text();
+
     cachedMenu = mergeSheetCsv(baseMenu, csv);
     cacheTimestamp = now;
+
     return cachedMenu;
-  } catch {
+  } catch (error) {
+    console.error('Gagal memuat menu dari Google Sheet:', error.message);
     return baseMenu;
   }
 }
 
-module.exports = { loadMenu, parseCsvRows, mergeSheetCsv };
+module.exports = {
+  loadMenu,
+  parseCsvRows,
+  mergeSheetCsv,
+};
