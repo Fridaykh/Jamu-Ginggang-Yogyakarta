@@ -6,7 +6,7 @@ const UI_TEXT = {
     navMenu: 'Buku Menu',
     navStory: 'Sejak 1950',
     heroGreeting: 'Sugeng rawuh! Badan sampeyan rasane piye hari ini?',
-    heroSubtitle: 'Asisten Herbal Warisan 1950 — Pilih keluhan Anda atau tanyakan langsung ke Mbok Jamu.',
+    heroSubtitle: 'Asisten Herbal Warisan 1950 Pilih keluhan Anda atau tanyakan langsung ke Mbok Jamu',
     mbokBadge: 'Tanya Mbok Jamu',
     mbokCaption: 'Panduan Jamu Tradisional Sejak 1950',
     chatPlaceholder: 'Ceritakan keluhan Anda...',
