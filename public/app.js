@@ -126,24 +126,24 @@ const UI_TEXT = {
 
 const QUICK_PROMPTS = {
   pegal: {
-    id: 'Badan saya pegal dan capek setelah beraktivitas. Apakah ada pilihan jamu yang sesuai?',
-    en: 'My body feels sore and tired after activities. Is there a suitable traditional drink?',
+    id: 'Badan saya pegal dan capek setelah beraktivitas. Tolong rekomendasikan pilihan jamu dari menu.',
+    en: 'My body feels sore and tired after activities. Please recommend a traditional drink from the menu.',
   },
   masukAngin: {
-    id: 'Saya merasa kembung dan badan kurang nyaman. Apakah ada pilihan menu yang sesuai?',
-    en: 'I feel bloated and unwell. Is there a suitable drink on the menu?',
+    id: 'Saya merasa kembung dan badan kurang nyaman. Tolong rekomendasikan pilihan minuman dari menu.',
+    en: 'I feel bloated and unwell. Please recommend a drink from the menu.',
   },
   susahTidur: {
-    id: 'Saya sedang susah tidur. Apakah ada jamu dalam menu yang cocok untuk kondisi ini?',
-    en: 'I am having trouble sleeping. Is there a suitable herbal drink on the menu?',
+    id: 'Saya sedang susah tidur. Tolong rekomendasikan pilihan minuman tradisional dari menu, bukan obat tidur.',
+    en: 'I am having trouble sleeping. Please recommend a traditional drink from the menu, not a sleep treatment.',
   },
   nafsuMakan: {
-    id: 'Saya sedang kurang nafsu makan. Apakah ada pilihan jamu tradisional yang sesuai?',
-    en: 'I have a low appetite. Is there a suitable traditional herbal drink?',
+    id: 'Saya sedang kurang nafsu makan. Tolong rekomendasikan pilihan jamu tradisional dari menu.',
+    en: 'I have a low appetite. Please recommend a traditional herbal drink from the menu.',
   },
   tourist: {
-    id: 'I am a tourist visiting Yogyakarta. Which traditional jamu would you recommend for a first-time visitor?',
-    en: 'I am a tourist visiting Yogyakarta. Which traditional jamu would you recommend for a first-time visitor?',
+    id: 'I am a tourist visiting Yogyakarta. Which traditional jamu would you recommend from the menu for a first-time visitor?',
+    en: 'I am a tourist visiting Yogyakarta. Which traditional jamu would you recommend from the menu for a first-time visitor?',
   },
 };
 
@@ -358,7 +358,7 @@ function updateOrderBar() {
 
   const itemLines = entries.map((entry) => {
     const item = getItemById(entry.id);
-    const name = item ? item.name.id : entry.id;
+    const name = item ? localizeField(item.name, entry.id) : entry.id;
     const tempLabel = entry.variant === 'Es' ? 'Es' : 'Hangat';
     return `- ${entry.qty}x ${name} (${tempLabel}) = ${formatRupiah(entry.qty * entry.price)}`;
   });
@@ -574,6 +574,72 @@ function isEligibleAiItem(item) {
   return Boolean(profile && profile.eligible === true);
 }
 
+/* Pemeriksaan tanda bahaya: jangan tampilkan rekomendasi jamu sebagai penanganan. */
+function isHighRiskMessage(message) {
+  const q = String(message || '').toLowerCase();
+
+  return /sesak|sulit bernapas|susah bernapas|nyeri dada|pingsan|kejang|sakit kepala mendadak|sakit kepala sangat hebat|demam tinggi|darah saat batuk|lemah sebelah|gangguan penglihatan mendadak/.test(q);
+}
+
+/* Pilihan menu cadangan jika backend tidak mengirim ID produk. */
+function getFallbackRecommendationIds(message) {
+  const q = String(message || '').toLowerCase();
+
+  if (
+    isHighRiskMessage(q) ||
+    /hamil|pregnant|menyusui|breastfeed|diabetes|kencing manis|gula darah|hipertensi|darah tinggi|obat dokter|obat rutin/.test(q)
+  ) {
+    return [];
+  }
+
+  // Permintaan minuman segar diprioritaskan, termasuk ketika pengguna menyebut pusing.
+  if (/segar|refreshing|refresh|fresh/.test(q)) {
+    return ['kunyit-asam'];
+  }
+
+  if (/tourist|wisatawan|first.?time|pertama kali|visiting yogyakarta|berkunjung/.test(q)) {
+    return ['kunyit-asam', 'beras-kencur'];
+  }
+
+  if (/pegal|pegal linu|capek|cape|lelah|kecapekan|tired|fatigue|body ache|sore/.test(q)) {
+    return ['beras-kencur'];
+  }
+
+  if (/nafsu makan|appetite/.test(q)) {
+    return ['temulawak'];
+  }
+
+  if (/masuk angin|kembung|begah|bloating|bloat|meriang|chills|unwell/.test(q)) {
+    return ['beras-kencur'];
+  }
+
+  if (/susah tidur|sulit tidur|insomnia|trouble sleeping|sleep/.test(q)) {
+    return ['kunyit-asam'];
+  }
+
+  if (/pusing|sakit kepala|headache|dizzy|migraine/.test(q)) {
+    return ['kunyit-asam'];
+  }
+
+  // Permintaan menu umum tetap mendapat pilihan minuman yang tersedia.
+  return ['kunyit-asam'];
+}
+
+function buildFallbackRecommendationText(ids) {
+  const names = ids
+    .map((id) => getItemById(id))
+    .filter(isEligibleAiItem)
+    .map((item) => localizeField(item.name));
+
+  if (!names.length) return '';
+
+  if (state.lang === 'en') {
+    return `As a menu option, Mbok suggests ${names.join(' and ')}. This is a traditional drink choice, not a treatment for your symptoms.`;
+  }
+
+  return `Sebagai pilihan minuman dari menu Jamu Ginggang, Mbok merekomendasikan ${names.join(' dan ')}. Ini merupakan pilihan minuman tradisional, bukan obat atau pengganti pemeriksaan medis.`;
+}
+
 function getAiCardWrapper(card) {
   if (aiCardWrapper && aiCardWrapper.isConnected) return aiCardWrapper;
 
@@ -623,9 +689,10 @@ function fillAiCard(card, item, variant, index) {
 
   const branch = getBranch();
   const branchName = localizeField(branch.name, branch.id);
+  const itemName = localizeField(item.name, item.id);
   const waText = state.tableNo
-    ? `Halo Jamu Ginggang (${branchName}), Meja ${state.tableNo} mau pesan 1x ${item.name.id} (${chosenVariant})`
-    : `Halo Jamu Ginggang (${branchName}), mau pesan 1x ${item.name.id} (${chosenVariant})`;
+    ? `Halo Jamu Ginggang (${branchName}), Meja ${state.tableNo} mau pesan 1x ${itemName} (${chosenVariant})`
+    : `Halo Jamu Ginggang (${branchName}), mau pesan 1x ${itemName} (${chosenVariant})`;
 
   if (waBtn) waBtn.href = buildWaLink(waText);
 
@@ -693,7 +760,7 @@ function showAiReply({ replyText, itemId, itemIds, variant, note }) {
   });
 }
 
-/* Tombol keluhan cepat sekarang melewati backend AI, bukan rekomendasi hardcode. */
+/* Tombol keluhan cepat tetap melewati backend AI. */
 function askQuick(topicKey) {
   if (topicKey === 'tourist' && state.lang === 'id') {
     setLang('en');
@@ -728,17 +795,21 @@ function localFallbackReply(message) {
     };
   }
 
-  if (/sesak|sulit bernapas|nyeri dada|pingsan|kejang|sakit kepala mendadak|demam tinggi|darah saat batuk/.test(q)) {
+  if (isHighRiskMessage(q)) {
     return {
       ...noMatch,
-      replyText: 'Keluhan yang Anda sebutkan perlu segera diperiksa tenaga kesehatan. Jangan mengandalkan jamu untuk menangani kondisi tersebut.',
+      replyText: state.lang === 'en'
+        ? 'The symptoms you mentioned need prompt medical assessment. Please do not rely on jamu to manage this condition.'
+        : 'Keluhan yang Anda sebutkan perlu segera diperiksa tenaga kesehatan. Jangan mengandalkan jamu untuk menangani kondisi tersebut.',
     };
   }
 
   if (/pusing|sakit kepala|headache|dizzy|migraine/.test(q)) {
     return {
       ...noMatch,
-      replyText: 'Untuk pusing atau sakit kepala, Mbok belum bisa menentukan jamu yang tepat karena penyebabnya beragam. Coba istirahat dan cukup minum; bila mendadak sangat berat, disertai gangguan penglihatan, lemah sebelah, muntah hebat, atau tidak membaik, segera periksa.',
+      replyText: state.lang === 'en'
+        ? 'Dizziness or headaches can have various causes. Please rest and drink enough water. If symptoms are sudden, severe, persistent, or accompanied by vision changes or weakness, seek medical care.'
+        : 'Pusing atau sakit kepala dapat memiliki berbagai penyebab. Coba istirahat dan cukup minum. Jika mendadak sangat berat, menetap, atau disertai gangguan penglihatan maupun kelemahan tubuh, segera periksa.',
     };
   }
 
@@ -746,28 +817,38 @@ function localFallbackReply(message) {
     if (/sesak|darah|nyeri dada|demam tinggi/.test(q)) {
       return {
         ...noMatch,
-        replyText: 'Batuk disertai sesak, darah, nyeri dada, atau demam tinggi perlu segera diperiksa tenaga kesehatan. Jangan mengandalkan jamu untuk menanganinya.',
+        replyText: state.lang === 'en'
+          ? 'A cough with breathing difficulty, blood, chest pain, or high fever needs medical assessment. Do not rely on jamu to treat it.'
+          : 'Batuk disertai sesak, darah, nyeri dada, atau demam tinggi perlu segera diperiksa tenaga kesehatan. Jangan mengandalkan jamu untuk menanganinya.',
       };
     }
 
     return {
-      replyText: 'Beras Kencur dikenal dalam penggunaan tradisional untuk keluhan batuk ringan. Ini hanya minuman tradisional pendamping, bukan obat batuk atau pengganti pemeriksaan.',
+      replyText: state.lang === 'en'
+        ? 'Beras Kencur is a traditional drink option. It is not a cough medicine or a substitute for medical assessment.'
+        : 'Beras Kencur merupakan salah satu pilihan minuman tradisional. Ini bukan obat batuk atau pengganti pemeriksaan.',
       itemId: 'beras-kencur',
       variant: 'Hangat',
-      note: 'Jika batuk menetap, memburuk, atau disertai tanda bahaya, periksa ke tenaga kesehatan.',
+      note: state.lang === 'en'
+        ? 'Seek medical advice if the cough persists or worsens.'
+        : 'Jika batuk menetap atau memburuk, periksa ke tenaga kesehatan.',
     };
   }
 
   if (/nyeri haid berat|haid parah|kram haid berat/.test(q)) {
     return {
       ...noMatch,
-      replyText: 'Nyeri haid yang berat sebaiknya diperiksa tenaga kesehatan. Jamu bukan pengganti pemeriksaan atau obat yang diperlukan.',
+      replyText: state.lang === 'en'
+        ? 'Severe menstrual pain should be assessed by a healthcare professional. Jamu is not a substitute for medical care.'
+        : 'Nyeri haid yang berat sebaiknya diperiksa tenaga kesehatan. Jamu bukan pengganti pemeriksaan atau obat yang diperlukan.',
     };
   }
 
   if (/nyeri haid|kram haid|menstruasi|period cramps|menstrual pain/.test(q)) {
     return {
-      replyText: 'Kunyit Asam dikenal sebagai minuman tradisional yang menyegarkan. Minuman ini bukan obat pereda nyeri; jika nyeri berat atau berulang, periksakan diri ya.',
+      replyText: state.lang === 'en'
+        ? 'Kunyit Asam is a refreshing traditional drink option. It is not a pain reliever. Please seek medical advice if the pain is severe or recurring.'
+        : 'Kunyit Asam merupakan pilihan minuman tradisional yang menyegarkan. Minuman ini bukan obat pereda nyeri; jika nyeri berat atau berulang, periksakan diri ya.',
       itemId: 'kunyit-asam',
       variant: 'Es',
       note: 'Mengandung gula aren; komposisi dan kecocokan perlu diperhatikan.',
@@ -776,7 +857,9 @@ function localFallbackReply(message) {
 
   if (/pegal|pegal linu|otot tegang|capek|cape|lelah|kecapekan|tired|fatigue|body ache|stiff|酸痛/.test(q)) {
     return {
-      replyText: 'Beras Kencur secara tradisional dikonsumsi setelah beraktivitas. Ini minuman tradisional, bukan pengobatan untuk nyeri otot.',
+      replyText: state.lang === 'en'
+        ? 'Beras Kencur is a traditional drink option after activities. It is not a treatment for muscle pain.'
+        : 'Beras Kencur merupakan pilihan minuman tradisional setelah beraktivitas. Ini bukan pengobatan untuk nyeri otot.',
       itemId: 'beras-kencur',
       variant: 'Hangat',
       note: 'Mengandung gula aren.',
@@ -785,30 +868,60 @@ function localFallbackReply(message) {
 
   if (/masuk angin|angin|kembung|mual|cold|bloat|chill|受凉|腹胀/.test(q)) {
     return {
-      ...noMatch,
-      replyText: 'Untuk kembung, mual, atau masuk angin, Mbok perlu tahu gejala yang paling terasa. Belum ada produk dengan informasi yang cukup untuk Mbok rekomendasikan secara khusus. Apakah Anda juga merasa mual, perut begah, atau badan terasa dingin?',
+      replyText: state.lang === 'en'
+        ? 'For a traditional drink option from the menu, Mbok suggests Beras Kencur. This is a beverage choice, not a treatment for bloating or other symptoms.'
+        : 'Untuk pilihan minuman tradisional dari menu, Mbok menyarankan Beras Kencur. Ini pilihan minuman, bukan pengobatan untuk kembung atau keluhan lainnya.',
+      itemId: 'beras-kencur',
+      variant: 'Hangat',
+      note: 'Jika keluhan berat atau menetap, periksa ke tenaga kesehatan.',
     };
   }
 
   if (/tenggorokan|throat|sore throat/.test(q)) {
     return {
       ...noMatch,
-      replyText: 'Untuk sakit tenggorokan, Mbok belum menemukan produk dalam menu yang komposisi dan kecocokannya cukup terverifikasi untuk direkomendasikan khusus. Minuman hangat dan cukup cairan dapat membantu kenyamanan; bila sulit menelan atau bernapas, demam tinggi, atau keluhan menetap, periksa ke tenaga kesehatan.',
+      replyText: state.lang === 'en'
+        ? 'Mbok cannot verify a specific menu item for a sore throat. Warm drinks and adequate fluids may help comfort. Seek care for difficulty swallowing or breathing, high fever, or persistent symptoms.'
+        : 'Untuk sakit tenggorokan, Mbok belum menemukan produk dalam menu yang komposisi dan kecocokannya cukup terverifikasi untuk direkomendasikan khusus. Minuman hangat dan cukup cairan dapat membantu kenyamanan; bila sulit menelan atau bernapas, demam tinggi, atau keluhan menetap, periksa ke tenaga kesehatan.',
     };
   }
 
   if (/nafsu makan|appetite/.test(q)) {
     return {
-      replyText: 'Temulawak secara tradisional digunakan sebagai minuman herbal untuk membantu menjaga selera makan. Jika keluhan menetap, sebaiknya periksa ke tenaga kesehatan.',
+      replyText: state.lang === 'en'
+        ? 'Temulawak is traditionally consumed as an herbal drink. This is not a treatment for appetite problems. Seek medical advice if the problem persists.'
+        : 'Temulawak merupakan minuman herbal yang dikenal dalam penggunaan tradisional. Ini bukan pengobatan untuk masalah nafsu makan. Jika keluhan menetap, sebaiknya periksa ke tenaga kesehatan.',
       itemId: 'temulawak',
       variant: 'Hangat',
+    };
+  }
+
+  if (/susah tidur|sulit tidur|insomnia|trouble sleeping|sleep/.test(q)) {
+    return {
+      replyText: state.lang === 'en'
+        ? 'Mbok suggests Kunyit Asam as a traditional menu drink option. It is not a sleep aid or treatment for insomnia.'
+        : 'Mbok menyarankan Kunyit Asam sebagai pilihan minuman tradisional dari menu. Minuman ini bukan obat tidur atau pengobatan insomnia.',
+      itemId: 'kunyit-asam',
+      variant: 'Es',
+    };
+  }
+
+  if (/tourist|wisatawan|first.?time|pertama kali|visiting yogyakarta|berkunjung/.test(q)) {
+    return {
+      replyText: state.lang === 'en'
+        ? 'Welcome to Yogyakarta! For a first taste of traditional jamu, Mbok suggests Kunyit Asam and Beras Kencur from the menu.'
+        : 'Sugeng rawuh di Yogyakarta! Untuk mencoba jamu tradisional, Mbok menyarankan Kunyit Asam dan Beras Kencur dari menu.',
+      itemIds: ['kunyit-asam', 'beras-kencur'],
+      variant: 'Es',
     };
   }
 
   if (/kurang enak badan|badan tidak enak|tidak enak badan|meriang|lemas|unwell|not feeling well/.test(q)) {
     return {
       ...noMatch,
-      replyText: 'Waduh, semoga lekas membaik ya. Boleh ceritakan keluhan yang paling terasa—misalnya pusing, batuk, tenggorokan tidak nyaman, pegal, mual, atau keluhan lain? Mbok bantu cek pilihan menu yang informasinya sesuai.',
+      replyText: state.lang === 'en'
+        ? 'Sorry you are not feeling well. Could you tell Mbok which symptom is most noticeable, such as dizziness, cough, sore throat, aches, or nausea?'
+        : 'Waduh, semoga lekas membaik ya. Boleh ceritakan keluhan yang paling terasa—misalnya pusing, batuk, tenggorokan tidak nyaman, pegal, mual, atau keluhan lain? Mbok bantu cek pilihan menu yang informasinya sesuai.',
     };
   }
 
@@ -859,28 +972,69 @@ async function handleChatSubmit(event, messageOverride) {
     const data = await res.json();
     if (!data || !data.reply) throw new Error('Invalid AI payload');
 
-    state.chatHistory.push({ role: 'user', text: message });
-    state.chatHistory.push({ role: 'assistant', text: data.reply });
-    state.chatHistory = state.chatHistory.slice(-8);
-
-    const recommendedIds = Array.isArray(data.recommendedItemIds)
+    const serverIds = Array.isArray(data.recommendedItemIds)
       ? data.recommendedItemIds
       : data.recommendedItemId
         ? [data.recommendedItemId]
         : [];
 
+    let recommendedIds = serverIds;
+    let replyText = data.reply;
+
+    // Backend berhasil tetapi tidak memberi ID produk? Gunakan rekomendasi menu cadangan.
+    if (!recommendedIds.length) {
+      recommendedIds = getFallbackRecommendationIds(message);
+
+      const fallbackText = buildFallbackRecommendationText(recommendedIds);
+      if (fallbackText) {
+        replyText += '\n\n' + fallbackText;
+      }
+    }
+
+    recommendedIds = [...new Set(recommendedIds)]
+      .filter((id) => isEligibleAiItem(getItemById(id)))
+      .slice(0, 2);
+
+    state.chatHistory.push({ role: 'user', text: message });
+    state.chatHistory.push({ role: 'assistant', text: replyText });
+    state.chatHistory = state.chatHistory.slice(-8);
+
     showAiReply({
-      replyText: data.reply,
+      replyText,
       itemIds: recommendedIds,
       variant: data.recommendedVariant || 'Hangat',
-      note: data.cautionNote || '',
+      note: data.cautionNote || (
+        recommendedIds.length
+          ? state.lang === 'en'
+            ? 'Traditional drinks are not a substitute for medical care.'
+            : 'Jamu tradisional bukan pengganti pemeriksaan atau pengobatan medis.'
+          : ''
+      ),
     });
   } catch {
     const fallback = localFallbackReply(message);
+    let fallbackIds = fallback.itemIds || (fallback.itemId ? [fallback.itemId] : []);
+
+    if (!fallbackIds.length) {
+      fallbackIds = getFallbackRecommendationIds(message);
+    }
+
+    fallbackIds = [...new Set(fallbackIds)]
+      .filter((id) => isEligibleAiItem(getItemById(id)))
+      .slice(0, 2);
+
+    let replyText = fallback.replyText || '';
+
+    if (!fallback.itemId && !fallback.itemIds && fallbackIds.length) {
+      const fallbackText = buildFallbackRecommendationText(fallbackIds);
+      if (fallbackText) replyText += '\n\n' + fallbackText;
+    }
 
     showAiReply({
-      ...fallback,
-      itemIds: fallback.itemId ? [fallback.itemId] : [],
+      replyText,
+      itemIds: fallbackIds,
+      variant: fallback.variant || 'Hangat',
+      note: fallback.note || '',
     });
   } finally {
     if (sendBtn) sendBtn.disabled = false;
